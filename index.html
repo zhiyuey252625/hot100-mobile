@@ -28,6 +28,7 @@
 <div class="filters">
 <label>专题 <select id="group"><option value="">全部专题</option></select></label>
 <label class="check"><input id="pending" type="checkbox">只看未完成</label>
+<button id="randomCatalog" type="button">随机一题</button>
 </div>
 <p id="result" class="hint" role="status"></p>
 </div>
@@ -35,12 +36,13 @@
 <p class="hint">目录与题号参照 <a href="https://leetcode.cn/studyplan/top-100-liked/">力扣官方 Hot 100</a>。手册提供中文题意简述；完整约束和示例请看原题。</p>
 </section>
 <article id="detail" hidden>
-<a id="back" class="back" href="#">← 返回目录</a>
+<a id="back" class="back" href="#catalog">← 返回目录</a>
 <div class="card">
 <p class="meta" id="meta"></p>
 <h2 id="title" tabindex="-1"></h2>
 <div class="actions">
 <button id="done" type="button" aria-pressed="false"></button>
+<button id="randomDetail" type="button">随机一题</button>
 <a id="official" href="https://leetcode.cn/" target="_blank" rel="noopener noreferrer">在力扣看原题 ↗</a>
 </div>
 <h3>题意</h3><p id="prompt"></p>

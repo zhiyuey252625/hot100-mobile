@@ -4,15 +4,30 @@ const groups = window.HOT100;
 const questions = groups.flatMap(g => g.questions.map(q => ({...q, group: g.name})));
 const levels = {EASY:'简单', MEDIUM:'中等', HARD:'困难'};
 const storageKey = 'hot100-mobile-progress-v1';
+const lastKey = 'hot100-mobile-last-question';
 const ids = new Set(questions.map(q => q.id));
 let done = new Set();
 let persistent = true;
 let scroll = 0;
 let active = null;
+let lastId = null;
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
   if (Array.isArray(saved)) done = new Set(saved.filter(id => ids.has(id)));
 } catch { persistent = false; }
+try {
+  const id = Number(localStorage.getItem(lastKey));
+  if (ids.has(id)) lastId = id;
+} catch { persistent = false; }
+function randomQuestion(exclude) {
+  const pool = questions.filter(q => q.id !== exclude);
+  return pool[Math.floor(Math.random() * pool.length)].id;
+}
+for (const id of ['randomCatalog', 'randomDetail']) {
+  $(id).addEventListener('click', () => {
+    location.hash = 'q-' + randomQuestion(active?.id ?? lastId);
+  });
+}
 function make(tag, cls, content) {
   const el = document.createElement(tag);
   if (cls) el.className = cls;
@@ -70,6 +85,9 @@ function neighbor(id, q, arrow) {
   } else a.removeAttribute('href');
 }
 function navigate() {
+  if (!location.hash && !location.href.endsWith('#')) {
+    history.replaceState(null, '', '#q-' + (lastId ?? randomQuestion()));
+  }
   const match = /^#q-(\d+)$/.exec(location.hash);
   const i = match ? questions.findIndex(q => q.id === Number(match[1])) : -1;
   if (i < 0) {
@@ -84,6 +102,9 @@ function navigate() {
   }
   if (!active) scroll = window.scrollY;
   active = questions[i];
+  lastId = active.id;
+  try { localStorage.setItem(lastKey, String(lastId)); }
+  catch { persistent = false; }
   $('catalog').hidden = true;
   $('detail').hidden = false;
   document.title = active.title + ' · Hot 100';
