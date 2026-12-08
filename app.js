@@ -1,0 +1,125 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const groups = window.HOT100;
+const questions = groups.flatMap(g => g.questions.map(q => ({...q, group: g.name})));
+const levels = {EASY:'简单', MEDIUM:'中等', HARD:'困难'};
+const storageKey = 'hot100-mobile-progress-v1';
+const ids = new Set(questions.map(q => q.id));
+let done = new Set();
+let persistent = true;
+let scroll = 0;
+let active = null;
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  if (Array.isArray(saved)) done = new Set(saved.filter(id => ids.has(id)));
+} catch { persistent = false; }
+function make(tag, cls, content) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (content !== undefined) el.textContent = content;
+  return el;
+}
+function renderCatalog() {
+  const query = $('query').value.trim().toLowerCase().replace(/^#/, '');
+  const group = $('group').value;
+  const pending = $('pending').checked;
+  const selected = questions.filter(q =>
+    (!group || group === q.group) && (!pending || !done.has(q.id)) &&
+    (!query || [String(q.id), q.title.toLowerCase(), q.group, q.slug].some(s => s.includes(query))));
+  $('progress').textContent = '已完成 ' + done.size + ' / ' + questions.length;
+  $('result').textContent = '显示 ' + selected.length + ' 道题' +
+    (persistent ? '' : ' · 当前浏览器无法保存进度');
+  const fragment = document.createDocumentFragment();
+  for (const g of groups) {
+    const rows = selected.filter(q => q.group === g.name);
+    if (!rows.length) continue;
+    const section = make('section', 'topic');
+    section.append(make('h3', '', g.name + ' · ' + rows.length));
+    const list = make('ul', 'rows');
+    for (const q of rows) {
+      const li = make('li');
+      const a = make('a', 'row');
+      a.href = '#q-' + q.id;
+      a.append(make('span', 'id', '#' + q.id), make('span', 'label', q.title),
+        make('span', 'level ' + q.level, (done.has(q.id) ? '✓ ' : '') + levels[q.level]));
+      if (done.has(q.id)) a.setAttribute('aria-label', q.title + '，已完成');
+      li.append(a);
+      list.append(li);
+    }
+    section.append(list);
+    fragment.append(section);
+  }
+  if (!selected.length) fragment.append(make('p', 'empty', '没有匹配的题目，试试换个关键词或清除筛选。'));
+  $('groups').replaceChildren(fragment);
+}
+for (const g of groups) $('group').add(new Option(g.name, g.name));
+$('query').addEventListener('input', renderCatalog);
+$('group').addEventListener('change', renderCatalog);
+$('pending').addEventListener('change', renderCatalog);
+function drawDone() {
+  const checked = done.has(active.id);
+  $('done').textContent = checked ? '✓ 已完成' : '标记完成';
+  $('done').setAttribute('aria-pressed', String(checked));
+}
+function neighbor(id, q, arrow) {
+  const a = $(id);
+  a.hidden = !q;
+  if (q) {
+    a.href = '#q-' + q.id;
+    a.textContent = id === 'prev' ? arrow + ' ' + q.title : q.title + ' ' + arrow;
+  } else a.removeAttribute('href');
+}
+function navigate() {
+  const match = /^#q-(\d+)$/.exec(location.hash);
+  const i = match ? questions.findIndex(q => q.id === Number(match[1])) : -1;
+  if (i < 0) {
+    const leaving = !!active;
+    active = null;
+    $('detail').hidden = true;
+    $('catalog').hidden = false;
+    document.title = 'Hot 100 · 刷题手册';
+    renderCatalog();
+    if (leaving) window.scrollTo(0, scroll);
+    return;
+  }
+  if (!active) scroll = window.scrollY;
+  active = questions[i];
+  $('catalog').hidden = true;
+  $('detail').hidden = false;
+  document.title = active.title + ' · Hot 100';
+  $('meta').textContent = '#' + active.id + '　·　' + active.group + '　·　' + levels[active.level];
+  for (const id of ['title','prompt','idea','cost','code']) $(id).textContent = active[id];
+  $('official').href = 'https://leetcode.cn/problems/' + active.slug + '/';
+  $('copyStatus').textContent = '';
+  drawDone();
+  neighbor('prev', questions[i-1], '←');
+  neighbor('next', questions[i+1], '→');
+  window.scrollTo(0, 0);
+  $('title').focus({preventScroll:true});
+}
+$('done').addEventListener('click', () => {
+  if (!active) return;
+  if (done.has(active.id)) done.delete(active.id);
+  else done.add(active.id);
+  try { localStorage.setItem(storageKey, JSON.stringify([...done])); }
+  catch { persistent = false; }
+  drawDone();
+});
+$('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(active.code);
+    $('copyStatus').textContent = '已复制。';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents($('code'));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    $('copyStatus').textContent = '自动复制不可用，已选中代码，请手动复制。';
+  }
+});
+addEventListener('hashchange', navigate);
+navigate();
+if ('serviceWorker' in navigator && ['https:', 'http:'].includes(location.protocol)) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}

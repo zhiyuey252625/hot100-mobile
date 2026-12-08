@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#113a33">
+<title>Hot 100 · 刷题手册</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script defer src="problems.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">算法学习手册 <span>／</span> PYTHON 3</p>
+<h1>力扣 Hot 100</h1>
+<p>100 道题，按专题从题意读到代码。</p>
+</div></header>
+<main class="wrap">
+<noscript>请启用 JavaScript 以显示题目目录。</noscript>
+<section id="catalog" aria-label="题目目录">
+<div class="tools">
+<div class="stats"><h2>题目目录</h2><span id="progress"></span></div>
+<label for="query" class="hint">搜索题号、题名或专题</label>
+<input id="query" type="search" placeholder="例如：42、接雨水、滑动窗口" autocomplete="off">
+<div class="filters">
+<label>专题 <select id="group"><option value="">全部专题</option></select></label>
+<label class="check"><input id="pending" type="checkbox">只看未完成</label>
+</div>
+<p id="result" class="hint" role="status"></p>
+</div>
+<div id="groups"></div>
+<p class="hint">目录与题号参照 <a href="https://leetcode.cn/studyplan/top-100-liked/">力扣官方 Hot 100</a>。手册提供中文题意简述；完整约束和示例请看原题。</p>
+</section>
+<article id="detail" hidden>
+<a id="back" class="back" href="#">← 返回目录</a>
+<div class="card">
+<p class="meta" id="meta"></p>
+<h2 id="title" tabindex="-1"></h2>
+<div class="actions">
+<button id="done" type="button" aria-pressed="false"></button>
+<a id="official" href="https://leetcode.cn/" target="_blank" rel="noopener noreferrer">在力扣看原题 ↗</a>
+</div>
+<h3>题意</h3><p id="prompt"></p>
+<h3>解题思路</h3><p id="idea"></p>
+<h3>复杂度</h3><p id="cost"></p>
+<div class="codehead"><h3>Python 3</h3><button type="button" id="copy">复制代码</button></div>
+<p id="copyStatus" class="hint" role="status"></p>
+<pre tabindex="0" aria-label="Python 3 代码"><code id="code"></code></pre>
+</div>
+<nav id="neighbors" aria-label="相邻题目"><a id="prev"></a><a id="next"></a></nav>
+</article>
+</main>
+<footer class="wrap hint">独立学习手册 · 学习进度仅保存在当前浏览器</footer>
+</body>
+</html>
