@@ -109,12 +109,12 @@ function navigate() {
   $('detail').hidden = false;
   document.title = active.title + ' · Hot 100';
   $('meta').textContent = '#' + active.id + '　·　' + active.group + '　·　' + levels[active.level];
-  for (const id of ['title','prompt','idea','cost','code']) $(id).textContent = active[id];
+  for (const id of ['title','idea','cost','code']) $(id).textContent = active[id];
   for (const id of ['structure','method','steps','pitfall']) {
     const field = $(id);
     if (field) field.textContent = active[id] || '';
   }
-  $('official').href = 'https://leetcode.cn/problems/' + active.slug + '/';
+  $('official').href = 'https://leetcode.cn/problems/' + active.slug + '/description/';
   $('copyStatus').textContent = '';
   drawDone();
   neighbor('prev', questions[i-1], '←');

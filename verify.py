@@ -1,12 +1,15 @@
 """Run one or more local examples for every solution: python verify.py."""
 from pathlib import Path
 import json
+import re
 
 raw = Path(__file__).with_name("problems.js").read_text(encoding="utf-8")
 groups = json.loads(raw.removeprefix("window.HOT100 = ").strip().removesuffix(";"))
 assert len(groups) == 17
 questions = {q["id"]: q for g in groups for q in g["questions"]}
 assert sum(len(g["questions"]) for g in groups) == len(questions) == 100
+assert len({q["slug"] for q in questions.values()}) == 100
+assert all(re.fullmatch(r"[a-z0-9-]+", q["slug"]) for q in questions.values())
 
 class ListNode:
     def __init__(self, val=0, next=None):
@@ -37,7 +40,7 @@ def values(head):
 
 def namespace(id):
     assert all(questions[id][k].strip() for k in (
-        "title", "slug", "idea", "prompt", "code", "cost",
+        "title", "slug", "idea", "code", "cost",
         "structure", "method", "steps", "pitfall",
     ))
     env = dict(ListNode=ListNode, TreeNode=TreeNode, Node=Node)

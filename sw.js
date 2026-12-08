@@ -1,6 +1,6 @@
 'use strict';
 const prefix = 'hot100-mobile:' + self.registration.scope + ':';
-const cacheName = prefix + 'v3';
+const cacheName = prefix + 'v4';
 const files = ['./index.html','./style.css','./app.js','./problems.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', e => {
   const requests = files.map(file => new Request(file, {cache: 'reload'}));
