@@ -36,7 +36,10 @@ def values(head):
     return result
 
 def namespace(id):
-    assert all(questions[id][k] for k in ("title", "slug", "idea", "prompt", "code", "cost"))
+    assert all(questions[id][k].strip() for k in (
+        "title", "slug", "idea", "prompt", "code", "cost",
+        "structure", "method", "steps", "pitfall",
+    ))
     env = dict(ListNode=ListNode, TreeNode=TreeNode, Node=Node)
     exec(compile(questions[id]["code"], f"题目 {id}", "exec"), env)
     covered.add(id)

@@ -42,6 +42,11 @@ a{color:var(--accent);text-underline-offset:3px}
 .card h2{font-size:clamp(1.55rem,6vw,2.4rem);overflow-wrap:anywhere}
 .card h3{margin-top:20px}
 .card p:not(.meta){margin:6px 0 0}
+.idea-grid{display:grid;gap:0;margin:12px 0 0;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#f5faf6}
+.idea-grid div{padding:11px 0}
+.idea-grid div+div{border-top:1px solid var(--line)}
+.idea-grid dt{font-weight:700;color:var(--accent)}
+.idea-grid dd{margin:3px 0 0}
 .actions{margin-top:12px}
 button{cursor:pointer;font-size:.9rem;color:var(--accent);font-weight:700}
 button[aria-pressed=true]{background:#e1f2e8;border-color:#81b298}
