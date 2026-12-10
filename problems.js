@@ -19,7 +19,8 @@ window.HOT100 = [
           "input": "nums = [8, 3, 6, 2]；target = 9",
           "output": "[1, 2]",
           "explanation": "3 和 6 加起来是 9。题目要的是它们从 0 开始数的位置，所以交 [1, 2]，不是 [3, 6]。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0001.two-sum.html"
       },
       {
         "id": 49,
@@ -38,7 +39,8 @@ window.HOT100 = [
           "input": "strs = [\"rat\", \"tar\", \"art\", \"top\"]",
           "output": "[[\"rat\", \"tar\", \"art\"], [\"top\"]]",
           "explanation": "前三个词都能用同一套字母重新排出来；top 和它们用的字母不一样，要另成一组。组与组之间的顺序不限。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0049.group-anagrams.html"
       },
       {
         "id": 128,
@@ -57,7 +59,8 @@ window.HOT100 = [
           "input": "nums = [8, 4, 2, 3, 3, 10]",
           "output": "3",
           "explanation": "2、3、4 在数轴上连成一段，尽管它们在数组里没有按顺序排着。两个 3 只算一个。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0128.longest-consecutive-sequence.html"
       }
     ]
   },
@@ -81,7 +84,8 @@ window.HOT100 = [
           "input": "nums = [0, 5, 0, 2, 9]",
           "output": "nums 被改成 [5, 2, 9, 0, 0]",
           "explanation": "把零挪走后，5、2、9 的先后顺序不能改变。交的是对原数组的修改，不是新数组。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0283.move-zeroes.html"
       },
       {
         "id": 11,
@@ -100,7 +104,8 @@ window.HOT100 = [
           "input": "height = [2, 6, 3, 5]",
           "output": "10",
           "explanation": "选下标 1 和 3：相距 2 格，短边高 5，装水量是 2×5。选最外两根虽然更宽，但矮边只有 2，装不了这么多。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0011.container-with-most-water.html"
       },
       {
         "id": 15,
@@ -119,7 +124,8 @@ window.HOT100 = [
           "input": "nums = [-3, 1, 2, 0, -1, 1]",
           "output": "[[-3, 1, 2], [-1, 0, 1]]",
           "explanation": "这两组分别加起来都是 0；虽然数组里有两个 1，换用另一个 1 不算新的一组。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0015.3sum.html"
       },
       {
         "id": 42,
@@ -138,7 +144,8 @@ window.HOT100 = [
           "input": "height = [4, 1, 2, 3]",
           "output": "3",
           "explanation": "左右墙围住的水面高 3。高度 1 的位置存 2 格，高度 2 的位置存 1 格，两端外侧没有墙，不存水。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0042.trapping-rain-water.html"
       }
     ]
   },
@@ -162,7 +169,8 @@ window.HOT100 = [
           "input": "s = \"pqqrs\"",
           "output": "3",
           "explanation": "从第二个 q 开始，qrs 连着且没有重复。p、q、r、s 虽然可这样挑出来，但中间跳了字符，不能算长度 4。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0003.longest-substring-without-repeating-characters.html"
       },
       {
         "id": 438,
@@ -181,7 +189,8 @@ window.HOT100 = [
           "input": "s = \"abaac\"；p = \"aa\"",
           "output": "[2]",
           "explanation": "只有从下标 2 开始的两字窗口是 aa。要对上每个字母的次数，ab 或 ba 都不行。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0438.find-all-anagrams-in-a-string.html"
       }
     ]
   },
@@ -205,7 +214,8 @@ window.HOT100 = [
           "input": "nums = [2, -2, 2]；k = 2",
           "output": "3",
           "explanation": "两个单独的 2 各算一段，整个 [2,-2,2] 也算一段。相同数值但起点不同的段分别计数。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0560.subarray-sum-equals-k.html"
       },
       {
         "id": 239,
@@ -224,7 +234,8 @@ window.HOT100 = [
           "input": "nums = [4, 1, 6, 2, 5]；k = 3",
           "output": "[6, 6, 6]",
           "explanation": "窗口依次是 [4,1,6]、[1,6,2]、[6,2,5]，都包含 6，所以每次报告的最大值都是 6。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0239.sliding-window-maximum.html"
       },
       {
         "id": 76,
@@ -243,7 +254,8 @@ window.HOT100 = [
           "input": "s = \"AXBAAC\"；t = \"AAC\"",
           "output": "\"AAC\"",
           "explanation": "窗口必须有两个 A 和一个 C，拿到一个 A 还不够。末尾三格刚好齐全，已经短到不能再短。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0076.minimum-window-substring.html"
       }
     ]
   },
@@ -267,7 +279,8 @@ window.HOT100 = [
           "input": "nums = [4, -5, 3, 2, -1]",
           "output": "5",
           "explanation": "选连续的 [3,2]。不能跳过 -5 把 4 和后面的 3、2 接起来，那样就不是一段了。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0053.maximum-subarray.html"
       },
       {
         "id": 56,
@@ -286,7 +299,8 @@ window.HOT100 = [
           "input": "intervals = [[5,7], [1,4], [4,6], [10,12]]",
           "output": "[[1,7], [10,12]]",
           "explanation": "[1,4] 和 [4,6] 在 4 碰到，合起来又碰到 [5,7]；[10,12] 与其它段有空隙，单独保留。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0056.merge-intervals.html"
       },
       {
         "id": 189,
@@ -305,7 +319,8 @@ window.HOT100 = [
           "input": "nums = [9, 4, 7, 2]；k = 1",
           "output": "nums 被改成 [2, 9, 4, 7]",
           "explanation": "每项向右挪一格，最右的 2 绕回最左。题目要改原数组。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0189.rotate-array.html"
       },
       {
         "id": 238,
@@ -324,7 +339,8 @@ window.HOT100 = [
           "input": "nums = [2, 0, 5]",
           "output": "[0, 10, 0]",
           "explanation": "计算第 1 格（值为 0）时把它自己拿掉，所以是 2×5；计算另外两格时都还乘到 0。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0238.product-of-array-except-self.html"
       },
       {
         "id": 41,
@@ -343,7 +359,8 @@ window.HOT100 = [
           "input": "nums = [2, -4, 1, 5]",
           "output": "3",
           "explanation": "从 1 开始数，1 和 2 都有，3 第一个缺席。负数无关，后面的 5 也改变不了答案。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0041.first-missing-positive.html"
       }
     ]
   },
@@ -367,7 +384,8 @@ window.HOT100 = [
           "input": "matrix = [[7,0,4], [1,2,8]]",
           "output": "matrix 被改成 [[0,0,0], [1,0,8]]",
           "explanation": "原来的 0 在第 0 行、第 1 列，只把这两条线清零。新产生的 0 不会让其他行列再清零。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0073.set-matrix-zeroes.html"
       },
       {
         "id": 54,
@@ -386,7 +404,8 @@ window.HOT100 = [
           "input": "matrix = [[2,4,6], [8,9,1]]",
           "output": "[2, 4, 6, 1, 9, 8]",
           "explanation": "从左上向右读完上边，再往下到右下角，沿底边向左读，所有格子只走一次。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0054.spiral-matrix.html"
       },
       {
         "id": 48,
@@ -405,7 +424,8 @@ window.HOT100 = [
           "input": "matrix = [[2,7], [4,9]]",
           "output": "matrix 被改成 [[4,2], [9,7]]",
           "explanation": "顺时针转四分之一圈，原左下角的 4 到左上，原左上角的 2 到右上。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0048.rotate-image.html"
       },
       {
         "id": 240,
@@ -424,7 +444,8 @@ window.HOT100 = [
           "input": "matrix = [[1,6,9], [3,7,14]]；target = 7",
           "output": "True",
           "explanation": "7 在第 1 行第 1 列，所以只需回答「找得到」。行和列各自有序，但把每行依次拼起来不一定有序。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0240.search-a-2d-matrix-ii.html"
       }
     ]
   },
@@ -448,7 +469,8 @@ window.HOT100 = [
           "input": "A：2 → 8 → 6；B：9 → 4 → 同一个 8 → 同一个 6",
           "output": "值为 8 的共享节点",
           "explanation": "两条链到 8 时汇成同一条尾巴。若只是各有一个值为 8 的节点、实际是两个对象，就不算交会。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0160.intersection-of-two-linked-lists.html"
       },
       {
         "id": 206,
@@ -467,7 +489,8 @@ window.HOT100 = [
           "input": "head：4 → 7 → 2",
           "output": "2 → 7 → 4",
           "explanation": "把每根箭头反过来。原尾节点 2 变成新头，原头 4 现在是尾节点。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0206.reverse-linked-list.html"
       },
       {
         "id": 234,
@@ -486,7 +509,8 @@ window.HOT100 = [
           "input": "head：5 → 2 → 8 → 2 → 5",
           "output": "True",
           "explanation": "反向读还是 5、2、8、2、5。中间那个 8 不需要找另一项与它配对。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0234.palindrome-linked-list.html"
       },
       {
         "id": 141,
@@ -505,7 +529,8 @@ window.HOT100 = [
           "input": "链条是 8 → 3 → 1，但 1 的 next 指回节点 3",
           "output": "True",
           "explanation": "沿箭头会走 8、3、1、3、1……，永远到不了空。出现相同的数值本身不算有环。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0141.linked-list-cycle.html"
       },
       {
         "id": 142,
@@ -524,7 +549,8 @@ window.HOT100 = [
           "input": "链条是 4 → 9 → 6 → 2，但 2 的 next 指回节点 9",
           "output": "值为 9 的节点（下标 1）",
           "explanation": "先走完入环前的 4，再踏进 9 → 6 → 2 → 9。要交入口节点本身，不是返回下标或数字 9。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0142.linked-list-cycle-ii.html"
       },
       {
         "id": 21,
@@ -543,7 +569,8 @@ window.HOT100 = [
           "input": "list1：2 → 5 → 9；list2：1 → 5 → 8",
           "output": "1 → 2 → 5 → 5 → 8 → 9",
           "explanation": "把两串接成整体有序的一串。两条链各有一个 5，两个都要保留。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0021.merge-two-sorted-lists.html"
       },
       {
         "id": 2,
@@ -562,7 +589,8 @@ window.HOT100 = [
           "input": "l1：7 → 2；l2：8 → 4",
           "output": "5 → 7",
           "explanation": "链表第一位是个位，所以题目在算 27+48=75。结果仍从个位开始，先放 5，再放 7。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0002.add-two-numbers.html"
       },
       {
         "id": 19,
@@ -581,7 +609,8 @@ window.HOT100 = [
           "input": "head：4 → 8 → 3 → 6；n = 3",
           "output": "4 → 3 → 6",
           "explanation": "从尾巴数：6 是第 1 个、3 是第 2 个、8 是第 3 个。把 8 摘掉，4 直接连 3。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0019.remove-nth-node-from-end-of-list.html"
       },
       {
         "id": 24,
@@ -600,7 +629,8 @@ window.HOT100 = [
           "input": "head：9 → 2 → 5 → 4 → 7",
           "output": "2 → 9 → 4 → 5 → 7",
           "explanation": "第一对 9 和 2 交换位置，第二对 5 和 4 交换位置；7 落单就不动。交换的是节点本身。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0024.swap-nodes-in-pairs.html"
       },
       {
         "id": 25,
@@ -619,7 +649,8 @@ window.HOT100 = [
           "input": "head：8 → 4 → 2 → 6 → 9；k = 3",
           "output": "2 → 4 → 8 → 6 → 9",
           "explanation": "前三个是一整组，要倒过来；最后两个凑不够三个，所以仍是 6 在 9 前面。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0025.reverse-nodes-in-k-group.html"
       },
       {
         "id": 138,
@@ -638,7 +669,8 @@ window.HOT100 = [
           "input": "原链 A(4) → B(9)；A.random 指 B，B.random 指自己",
           "output": "复制链 A′(4) → B′(9)，A′.random 指 B′，B′.random 指 B′",
           "explanation": "新节点保留同样的值和指向关系，但不能把任何箭头接回原来的 A 或 B。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0138.copy-list-with-random-pointer.html"
       },
       {
         "id": 148,
@@ -657,7 +689,8 @@ window.HOT100 = [
           "input": "head：7 → 2 → 7 → 1",
           "output": "1 → 2 → 7 → 7",
           "explanation": "排序的是链表节点。两个值为 7 的节点都保留，返回排序后第一个节点。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0148.sort-list.html"
       },
       {
         "id": 23,
@@ -676,7 +709,8 @@ window.HOT100 = [
           "input": "lists = [2 → 8, 空链, 1 → 6, 3 → 4]",
           "output": "1 → 2 → 3 → 4 → 6 → 8",
           "explanation": "每条链原本各自有序，现在要合成一条总的升序链。空链没有东西可合入。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0023.merge-k-sorted-lists.html"
       },
       {
         "id": 146,
@@ -695,7 +729,8 @@ window.HOT100 = [
           "input": "容量 2；put(4,40)，put(7,70)，get(4)，put(9,90)，get(7)",
           "output": "两次 get 分别得到 40、-1",
           "explanation": "读过 4 以后，4 成了最近用过的；再放 9 时该赶走 7，所以最后查不到 7。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0146.lru-cache.html"
       }
     ]
   },
@@ -719,7 +754,8 @@ window.HOT100 = [
           "input": "树的层序表示：[8, 3, 10, null, 5]",
           "output": "[3, 5, 8, 10]",
           "explanation": "先访问 8 的左子树：节点 3 没有左孩子，读完它再读右孩子 5。然后回到 8，最后读 10。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0094.binary-tree-inorder-traversal.html"
       },
       {
         "id": 104,
@@ -738,7 +774,8 @@ window.HOT100 = [
           "input": "树的层序表示：[6, 2, 9, null, 4]",
           "output": "3",
           "explanation": "最深的一条路是 6 → 2 → 4。深度数这条路上的节点数，所以是 3，不是两条边。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0104.maximum-depth-of-binary-tree.html"
       },
       {
         "id": 226,
@@ -757,7 +794,8 @@ window.HOT100 = [
           "input": "树的层序表示：[6, 2, 9, null, 4]",
           "output": "[6, 9, 2, null, null, 4]",
           "explanation": "根下的 2 和 9 换边；2 原本在右侧的孩子 4 也要换到 2 的左边。整棵树像照镜子。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0226.invert-binary-tree.html"
       },
       {
         "id": 101,
@@ -776,7 +814,8 @@ window.HOT100 = [
           "input": "树的层序表示：[7, 3, 3, 1, 4, 4, 1]",
           "output": "True",
           "explanation": "左边的外侧 1 对着右边的外侧 1，左边的内侧 4 对着右边的内侧 4，位置和值都镜像。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0101.symmetric-tree.html"
       },
       {
         "id": 543,
@@ -795,7 +834,8 @@ window.HOT100 = [
           "input": "树的层序表示：[6, 2, null, 1, 5, 0, null, null, 8]",
           "output": "4",
           "explanation": "最长的一条路是 0 → 1 → 2 → 5 → 8，一共走四条边。这条路没有经过根 6。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0543.diameter-of-binary-tree.html"
       },
       {
         "id": 102,
@@ -814,7 +854,8 @@ window.HOT100 = [
           "input": "树的层序表示：[8, 4, 9, 2, null, null, 7]",
           "output": "[[8], [4, 9], [2, 7]]",
           "explanation": "把每一层单独装成一个列表，同层从左到右。不存在的孩子不写进结果。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0102.binary-tree-level-order-traversal.html"
       },
       {
         "id": 108,
@@ -833,7 +874,8 @@ window.HOT100 = [
           "input": "nums = [2, 4, 7, 11, 15]",
           "output": "一种结果：[7, 4, 15, 2, null, 11]",
           "explanation": "用 7 作根，较小的 2、4 放左边，较大的 11、15 放右边，并让每个节点的两侧高度最多差 1。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0108.convert-sorted-array-to-binary-search-tree.html"
       },
       {
         "id": 98,
@@ -852,7 +894,8 @@ window.HOT100 = [
           "input": "树的层序表示：[8, 3, 12, null, null, 6, 15]",
           "output": "False",
           "explanation": "6 虽然比直接父节点 12 小，却在根 8 的右子树里；根的右子树每个值都要比 8 大。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0098.validate-binary-search-tree.html"
       },
       {
         "id": 230,
@@ -871,7 +914,8 @@ window.HOT100 = [
           "input": "树的层序表示：[8, 3, 12, 1, 5]；k = 4",
           "output": "8",
           "explanation": "树里的值从小到大是 1、3、5、8、12。第 4 小就是 8，k 从 1 开始数。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0230.kth-smallest-element-in-a-bst.html"
       },
       {
         "id": 199,
@@ -890,7 +934,8 @@ window.HOT100 = [
           "input": "树的层序表示：[8, 3, 9, null, 5]",
           "output": "[8, 9, 5]",
           "explanation": "从右边看，第二层只能看见 9；第三层虽然来自左子树，但只有一个 5，所以也看得见。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0199.binary-tree-right-side-view.html"
       },
       {
         "id": 114,
@@ -909,7 +954,8 @@ window.HOT100 = [
           "input": "树的层序表示：[8, 3, 9, 2, 5]",
           "output": "沿右指针：8 → 3 → 2 → 5 → 9",
           "explanation": "按「先看自己、再左边、再右边」排成一条。所有节点的左指针要清空，原树直接改成这条链。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0114.flatten-binary-tree-to-linked-list.html"
       },
       {
         "id": 105,
@@ -928,7 +974,8 @@ window.HOT100 = [
           "input": "preorder = [8, 3, 5, 10]；inorder = [3, 5, 8, 10]",
           "output": "树的层序表示：[8, 3, 10, null, 5]",
           "explanation": "先序先给出根 8；中序里 8 左边的 3、5 属于左子树，10 在右边。继续还原左子树，5 是 3 的右孩子。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0105.construct-binary-tree-from-preorder-and-inorder-traversal.html"
       },
       {
         "id": 437,
@@ -947,7 +994,8 @@ window.HOT100 = [
           "input": "树的层序表示：[4, -1, 3, 4]；targetSum = 3",
           "output": "3",
           "explanation": "可走 4（根）→ -1，也可走 -1 → 4（左下角），右侧单独的 3 也是一条。只能顺着父到子的方向走。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0437.path-sum-iii.html"
       },
       {
         "id": 236,
@@ -966,7 +1014,8 @@ window.HOT100 = [
           "input": "树的层序表示：[8, 3, 12, 1, 5]；p 是节点 1，q 是节点 5",
           "output": "值为 3 的节点",
           "explanation": "从 1、5 分别往上找，最先共有的祖先是 3。8 也是祖先，但没 3 近。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0236.lowest-common-ancestor-of-a-binary-tree.html"
       },
       {
         "id": 124,
@@ -985,7 +1034,8 @@ window.HOT100 = [
           "input": "树的层序表示：[-5, 8, 2, 4, 7]",
           "output": "19",
           "explanation": "走 4 → 8 → 7，总和 19。允许从一个孩子往上到公共祖先再往下，但不能重复经过节点，也无需走根。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0124.binary-tree-maximum-path-sum.html"
       }
     ]
   },
@@ -1009,7 +1059,8 @@ window.HOT100 = [
           "input": "grid 的三行：\"1100\"、\"0101\"、\"0011\"",
           "output": "2",
           "explanation": "左上三个 1 连成一座岛，右下三个 1 连成另一座。对角碰到不算相连，水是 0。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0200.number-of-islands.html"
       },
       {
         "id": 994,
@@ -1028,7 +1079,8 @@ window.HOT100 = [
           "input": "grid = [[2,1,0], [0,1,1]]",
           "output": "3",
           "explanation": "左上的 2 已经烂了。第 1 分钟烂掉右一格，第 2 分钟传到下一行，第 3 分钟传到右下角。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0994.rotting-oranges.html"
       },
       {
         "id": 207,
@@ -1047,7 +1099,8 @@ window.HOT100 = [
           "input": "numCourses = 3；prerequisites = [[1,0], [2,1], [0,2]]",
           "output": "False",
           "explanation": "[1,0] 表示 1 要等 0；按这三条规则，0 又等 2、2 等 1，谁也不能最先修。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0207.course-schedule.html"
       },
       {
         "id": 208,
@@ -1066,7 +1119,8 @@ window.HOT100 = [
           "input": "insert(\"boat\")；search(\"bo\")；startsWith(\"bo\")；insert(\"bo\")；search(\"bo\")",
           "output": "三次查询依次为 False、True、True",
           "explanation": "插入 boat 后，bo 只是开头，还没单独存为一个词；把 bo 也插入后，完整词查询才成功。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0208.implement-trie-prefix-tree.html"
       }
     ]
   },
@@ -1090,7 +1144,8 @@ window.HOT100 = [
           "input": "nums = [4, 8, 2]",
           "output": "[[4,8,2], [4,2,8], [8,4,2], [8,2,4], [2,4,8], [2,8,4]]",
           "explanation": "三个数每个都要用且只能用一次。开头有三种选法，每种开头还有两种排列。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0046.permutations.html"
       },
       {
         "id": 78,
@@ -1109,7 +1164,8 @@ window.HOT100 = [
           "input": "nums = [4, 8]",
           "output": "[[], [4], [8], [4,8]]",
           "explanation": "对每个数都可以选或不选：全不选、只选其一、两个都选。把 [8,4] 调换顺序不算另一个子集。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0078.subsets.html"
       },
       {
         "id": 17,
@@ -1128,7 +1184,8 @@ window.HOT100 = [
           "input": "digits = \"24\"",
           "output": "[\"ag\",\"ah\",\"ai\",\"bg\",\"bh\",\"bi\",\"cg\",\"ch\",\"ci\"]",
           "explanation": "电话键 2 选 a、b、c 之一，键 4 再选 g、h、i 之一。每个结果按数字顺序取两个字母。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0017.letter-combinations-of-a-phone-number.html"
       },
       {
         "id": 39,
@@ -1147,7 +1204,8 @@ window.HOT100 = [
           "input": "candidates = [2, 4, 5]；target = 8",
           "output": "[[2,2,2,2], [2,2,4], [4,4]]",
           "explanation": "可以重复拿同一个数。2+2+4 和 4+2+2 算同一组；5 虽然没超 8，但剩下 3 凑不出。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0039.combination-sum.html"
       },
       {
         "id": 22,
@@ -1166,7 +1224,8 @@ window.HOT100 = [
           "input": "n = 2",
           "output": "[\"(())\", \"()()\"]",
           "explanation": "两对括号既能一层套一层，也能并排放。)(() 虽然左右数量相同，但最开始的右括号找不到配对对象。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0022.generate-parentheses.html"
       },
       {
         "id": 79,
@@ -1185,7 +1244,8 @@ window.HOT100 = [
           "input": "board = [[\"A\",\"B\"], [\"D\",\"C\"]]；word = \"ABCA\"",
           "output": "False",
           "explanation": "可以从 A 向右读 B，再向下读 C；但最后一个 A 无法从 C 走到。不能斜走，也不能回头重复用最初那格的 A。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0079.word-search.html"
       },
       {
         "id": 131,
@@ -1204,7 +1264,8 @@ window.HOT100 = [
           "input": "s = \"noon\"",
           "output": "[[\"n\",\"o\",\"o\",\"n\"], [\"n\",\"oo\",\"n\"], [\"noon\"]]",
           "explanation": "每一刀都切出连续片段，而且每段倒着读都一样。整串不切也是合法的一种。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0131.palindrome-partitioning.html"
       },
       {
         "id": 51,
@@ -1223,7 +1284,8 @@ window.HOT100 = [
           "input": "n = 4",
           "output": "两种棋盘，其中一种：[ \".Q..\", \"...Q\", \"Q...\", \"..Q.\" ]",
           "explanation": "棋盘每行一个 Q，列也不冲突；任何两个 Q 都不在同一条斜线上。实际返回所有合法棋盘。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0051.n-queens.html"
       }
     ]
   },
@@ -1247,7 +1309,8 @@ window.HOT100 = [
           "input": "nums = [2, 6, 9, 14]；target = 7",
           "output": "2",
           "explanation": "7 不在数组里，应该插在 6 和 9 中间。9 原来所在的下标 2 就是插入点。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0035.search-insert-position.html"
       },
       {
         "id": 74,
@@ -1266,7 +1329,8 @@ window.HOT100 = [
           "input": "matrix = [[2,4,7], [9,12,18]]；target = 8",
           "output": "False",
           "explanation": "7 是第一行最大值，9 是第二行最小值，中间没别的格子；夹在中间的 8 不存在。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0074.search-a-2d-matrix.html"
       },
       {
         "id": 34,
@@ -1285,7 +1349,8 @@ window.HOT100 = [
           "input": "nums = [1, 4, 4, 4, 9, 12]；target = 4",
           "output": "[1, 3]",
           "explanation": "三个 4 占据下标 1、2、3；只交最左、最右的下标，不用列出中间每个位置。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0034.find-first-and-last-position-of-element-in-sorted-array.html"
       },
       {
         "id": 33,
@@ -1304,7 +1369,8 @@ window.HOT100 = [
           "input": "nums = [12, 16, 2, 5, 8]；target = 5",
           "output": "3",
           "explanation": "原本从小到大的数从别处接上了；5 目前在从 0 开始数的下标 3，答案按旋转后的数组算。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0033.search-in-rotated-sorted-array.html"
       },
       {
         "id": 153,
@@ -1323,7 +1389,8 @@ window.HOT100 = [
           "input": "nums = [9, 12, 15, 2, 6]",
           "output": "2",
           "explanation": "有序序列把一截挪到前面后，最小值不一定还在开头；这里从 15 跌到 2。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0153.find-minimum-in-rotated-sorted-array.html"
       },
       {
         "id": 4,
@@ -1342,7 +1409,8 @@ window.HOT100 = [
           "input": "nums1 = [2, 8]；nums2 = [4, 10, 12, 20]",
           "output": "9.0",
           "explanation": "想象把两组混成排序后的 2、4、8、10、12、20。共六个数，取中间两个 8 和 10 的平均。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0004.median-of-two-sorted-arrays.html"
       }
     ]
   },
@@ -1366,7 +1434,8 @@ window.HOT100 = [
           "input": "s = \"{[()]}()\"",
           "output": "True",
           "explanation": "从里面先合上圆括号，再合方括号，最后合花括号。末尾新的一对圆括号也配好了。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0020.valid-parentheses.html"
       },
       {
         "id": 155,
@@ -1385,7 +1454,8 @@ window.HOT100 = [
           "input": "push(4)，push(1)，push(3)，getMin()，pop()，pop()，top()，getMin()",
           "output": "查询结果依次为 1、4、4",
           "explanation": "先入 4、1、3，最小是 1。弹出两次会先去掉 3 再去掉 1，剩下 4 同时是栈顶和最小值。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0155.min-stack.html"
       },
       {
         "id": 394,
@@ -1404,7 +1474,8 @@ window.HOT100 = [
           "input": "s = \"2[x3[y]]z\"",
           "output": "\"xyyyxyyyz\"",
           "explanation": "先把 3[y] 变成 yyy，得到 xyyy；整段重复两次，最后接外面的 z。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0394.decode-string.html"
       },
       {
         "id": 739,
@@ -1423,7 +1494,8 @@ window.HOT100 = [
           "input": "temperatures = [64, 66, 66, 63, 69]",
           "output": "[1, 3, 2, 1, 0]",
           "explanation": "第一个 66 得等到 69 才算变暖，另一个 66 不算。最后一天之后没有记录，所以填 0。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0739.daily-temperatures.html"
       },
       {
         "id": 84,
@@ -1442,7 +1514,8 @@ window.HOT100 = [
           "input": "heights = [3, 4, 2, 4]",
           "output": "8",
           "explanation": "横跨四根柱时最矮的是 2，可以放宽 4、高 2 的矩形，面积 8；再增高就必须缩小宽度。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0084.largest-rectangle-in-histogram.html"
       }
     ]
   },
@@ -1466,7 +1539,8 @@ window.HOT100 = [
           "input": "nums = [8, 2, 8, 4, 1]；k = 2",
           "output": "8",
           "explanation": "按从大到小排是 8、8、4、2、1。两个 8 占两个名次，因此第二大仍是 8。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0215.kth-largest-element-in-an-array.html"
       },
       {
         "id": 347,
@@ -1485,7 +1559,8 @@ window.HOT100 = [
           "input": "nums = [4, 7, 4, 4, 7, 9]；k = 2",
           "output": "[4, 7]，顺序不限",
           "explanation": "4 出现三次，7 两次，9 一次。要交最常见的两个不同数值，不是挑最大的两个数。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0347.top-k-frequent-elements.html"
       },
       {
         "id": 295,
@@ -1504,7 +1579,8 @@ window.HOT100 = [
           "input": "addNum(9)，addNum(2)，findMedian()，addNum(4)，findMedian()",
           "output": "两次查询是 5.5、4",
           "explanation": "只有 2 和 9 时，取两者的平均；再加入 4，排成 2、4、9，直接取正中间的 4。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0295.find-median-from-data-stream.html"
       }
     ]
   },
@@ -1528,7 +1604,8 @@ window.HOT100 = [
           "input": "prices = [9, 4, 6, 3, 8]",
           "output": "5",
           "explanation": "在价格为 3 的那天买，之后在 8 卖，赚 5。最前面的 9 再高，也不能先卖后买。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0121.best-time-to-buy-and-sell-stock.html"
       },
       {
         "id": 55,
@@ -1547,7 +1624,8 @@ window.HOT100 = [
           "input": "nums = [2, 1, 0, 3, 1]",
           "output": "False",
           "explanation": "从首格最多到下标 2；从下标 1 也最多到下标 2，而那里不能再跳，所以碰不到最后一格。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0055.jump-game.html"
       },
       {
         "id": 45,
@@ -1566,7 +1644,8 @@ window.HOT100 = [
           "input": "nums = [2, 4, 1, 1, 2, 1]",
           "output": "2",
           "explanation": "可以先从下标 0 跳到 1，再跳到 5。虽然第一步最多能跳两格，也可以只跳一格；一次跳不到终点。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0045.jump-game-ii.html"
       },
       {
         "id": 763,
@@ -1585,7 +1664,8 @@ window.HOT100 = [
           "input": "s = \"abacdcf\"",
           "output": "[3, 3, 1]",
           "explanation": "可切成 aba、cdc、f。比如若把第一个 a 单独切出去，两个 a 会分到不同段，这不允许。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0763.partition-labels.html"
       }
     ]
   },
@@ -1609,7 +1689,8 @@ window.HOT100 = [
           "input": "n = 4",
           "output": "5",
           "explanation": "按每一步走几级列出来：1+1+1+1、1+1+2、1+2+1、2+1+1、2+2。顺序不同算不同走法。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0070.climbing-stairs.html"
       },
       {
         "id": 118,
@@ -1628,7 +1709,8 @@ window.HOT100 = [
           "input": "numRows = 5",
           "output": "[[1], [1,1], [1,2,1], [1,3,3,1], [1,4,6,4,1]]",
           "explanation": "每行两端填 1，中间由上一行挨着的两个数字相加。最后一行正中的 6 就来自 3+3。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0118.pascals-triangle.html"
       },
       {
         "id": 198,
@@ -1647,7 +1729,8 @@ window.HOT100 = [
           "input": "nums = [4, 1, 7, 2, 5]",
           "output": "16",
           "explanation": "选下标 0、2、4 的三间，拿到 4+7+5。它们彼此不挨着，不能再把紧邻的房子也算上。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0198.house-robber.html"
       },
       {
         "id": 279,
@@ -1666,7 +1749,8 @@ window.HOT100 = [
           "input": "n = 18",
           "output": "2",
           "explanation": "18 不是平方数，所以一个不够；9+9 正好凑出 18。要数项数，重复出现的 9 分别算一项。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0279.perfect-squares.html"
       },
       {
         "id": 322,
@@ -1685,7 +1769,8 @@ window.HOT100 = [
           "input": "coins = [1, 4, 6]；amount = 8",
           "output": "2",
           "explanation": "两个 4 就够。要是先拿最大的 6，剩下得用两个 1，会多拿一枚。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0322.coin-change.html"
       },
       {
         "id": 139,
@@ -1704,7 +1789,8 @@ window.HOT100 = [
           "input": "s = \"bluebluebird\"；wordDict = [\"blue\", \"bird\"]",
           "output": "True",
           "explanation": "从左到右切成 blue、blue、bird，一个词可以用两次，但中间不能跳过任何字母。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0139.word-break.html"
       },
       {
         "id": 300,
@@ -1723,7 +1809,8 @@ window.HOT100 = [
           "input": "nums = [5, 2, 2, 6, 3, 8]",
           "output": "3",
           "explanation": "可选下标 1、4、5 的 2、3、8。允许跳过元素，但两个相等的 2 不能都拿来当作严格递增的一部分。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0300.longest-increasing-subsequence.html"
       },
       {
         "id": 152,
@@ -1742,7 +1829,8 @@ window.HOT100 = [
           "input": "nums = [-3, 2, -4, 0, 5]",
           "output": "24",
           "explanation": "连续取 [-3,2,-4]，两个负数抵消，乘积是 24。不能跨过零把最后的 5 也拼进所选片段。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0152.maximum-product-subarray.html"
       },
       {
         "id": 416,
@@ -1761,7 +1849,8 @@ window.HOT100 = [
           "input": "nums = [2, 3, 4, 5]",
           "output": "True",
           "explanation": "总和 14，要分成两组各 7；可以把 2 和 5 放一组，3 和 4 放另一组。每个元素只分配一次。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0416.partition-equal-subset-sum.html"
       },
       {
         "id": 32,
@@ -1780,7 +1869,8 @@ window.HOT100 = [
           "input": "s = \"())(())(\"",
           "output": "4",
           "explanation": "下标 3 到 6 的 (()) 是合法的连续四个字符。前面的 () 与它隔着多余的右括号，不能拼起来。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0032.longest-valid-parentheses.html"
       }
     ]
   },
@@ -1804,7 +1894,8 @@ window.HOT100 = [
           "input": "m = 2；n = 4",
           "output": "4",
           "explanation": "从左上出发要走三次右和一次下。唯一一次「下」可以落在四个不同的时机，得到四条路。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0062.unique-paths.html"
       },
       {
         "id": 64,
@@ -1823,7 +1914,8 @@ window.HOT100 = [
           "input": "grid = [[2,9,1], [1,2,3]]",
           "output": "8",
           "explanation": "走下、右、右，经过的格子依次为 2、1、2、3。起点和终点的数也要加进去。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0064.minimum-path-sum.html"
       },
       {
         "id": 5,
@@ -1842,7 +1934,8 @@ window.HOT100 = [
           "input": "s = \"cabbaq\"",
           "output": "\"abba\"",
           "explanation": "中间 abba 正读反读一样，长度为 4；两边再各扩一格会碰到 c 和 q，所以不能更长。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0005.longest-palindromic-substring.html"
       },
       {
         "id": 1143,
@@ -1861,7 +1954,8 @@ window.HOT100 = [
           "input": "text1 = \"abcd\"；text2 = \"bacd\"",
           "output": "3",
           "explanation": "两个串都能按原顺序挑出 acd，也能挑出 bcd。但 a 和 b 在两边顺序相反，不能把四个字母都留下。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/1143.longest-common-subsequence.html"
       },
       {
         "id": 72,
@@ -1880,7 +1974,8 @@ window.HOT100 = [
           "input": "word1 = \"mint\"；word2 = \"milk\"",
           "output": "2",
           "explanation": "把第三个字母 n 改成 l，再把末尾 t 改成 k。等长而且有两处不同，一次操作解决不了。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0072.edit-distance.html"
       }
     ]
   },
@@ -1904,7 +1999,8 @@ window.HOT100 = [
           "input": "nums = [8, 4, 8, 9, 4]",
           "output": "9",
           "explanation": "8 和 4 都能各自配成一对；9 只有一份。要交的是这个数字，不是它的位置。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0136.single-number.html"
       },
       {
         "id": 169,
@@ -1923,7 +2019,8 @@ window.HOT100 = [
           "input": "nums = [6, 6, 1, 6, 2]",
           "output": "6",
           "explanation": "五个数里，6 出现三次，严格超过一半。本题保证有这样的值，不只是要挑出现次数最多的。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0169.majority-element.html"
       },
       {
         "id": 75,
@@ -1942,7 +2039,8 @@ window.HOT100 = [
           "input": "nums = [2, 0, 2, 1, 0]",
           "output": "nums 被改成 [0, 0, 1, 2, 2]",
           "explanation": "把 0 全放前面，1 居中，2 全放后面。只能改动原有数组，不能把元素增删。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0075.sort-colors.html"
       },
       {
         "id": 31,
@@ -1961,7 +2059,8 @@ window.HOT100 = [
           "input": "nums = [2, 4, 1, 3]",
           "output": "nums 被改成 [2, 4, 3, 1]",
           "explanation": "像比较四位数一样按从左到右排序：2431 比 2413 大，是用这四个数字能拼出的、紧挨着它的下一个排列。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0031.next-permutation.html"
       },
       {
         "id": 287,
@@ -1980,7 +2079,8 @@ window.HOT100 = [
           "input": "nums = [2, 4, 3, 1, 3]",
           "output": "3",
           "explanation": "数组长 5，元素都在 1 到 4 之间；3 在不同位置出现了两次。只交这个重复的数，并且不能修改数组。"
-        }
+        },
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0287.find-the-duplicate-number.html"
       }
     ]
   }

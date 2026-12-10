@@ -10,6 +10,11 @@ questions = {q["id"]: q for g in groups for q in g["questions"]}
 assert sum(len(g["questions"]) for g in groups) == len(questions) == 100
 assert len({q["slug"] for q in questions.values()}) == 100
 assert all(re.fullmatch(r"[a-z0-9-]+", q["slug"]) for q in questions.values())
+assert all(
+    q["codeThinkingUrl"].startswith("https://programmercarl.com/hot100/") and
+    re.search(r"/0*"+str(q["id"])+r"\.", q["codeThinkingUrl"])
+    for q in questions.values()
+)
 
 class ListNode:
     def __init__(self, val=0, next=None):

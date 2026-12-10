@@ -122,6 +122,7 @@ function navigate() {
     if (field) field.textContent = active[id] || '';
   }
   $('official').href = 'https://leetcode.cn/problems/' + active.slug + '/description/';
+  $('codeThinking').href = active.codeThinkingUrl;
   $('copyStatus').textContent = '';
   drawDone();
   neighbor('prev', questions[i-1], '←');
