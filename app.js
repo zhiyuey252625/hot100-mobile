@@ -19,13 +19,17 @@ try {
   const id = Number(localStorage.getItem(lastKey));
   if (ids.has(id)) lastId = id;
 } catch { persistent = false; }
-function randomQuestion(exclude) {
-  const pool = questions.filter(q => q.id !== exclude);
-  return pool[Math.floor(Math.random() * pool.length)].id;
+function randomCompletedQuestion(exclude) {
+  const pool = questions.filter(q => done.has(q.id));
+  if (!pool.length) return null;
+  const alternatives = pool.filter(q => q.id !== exclude);
+  const choices = alternatives.length ? alternatives : pool;
+  return choices[Math.floor(Math.random() * choices.length)].id;
 }
 for (const id of ['randomCatalog', 'randomDetail']) {
   $(id).addEventListener('click', () => {
-    location.hash = 'q-' + randomQuestion(active?.id ?? lastId);
+    const questionId = randomCompletedQuestion(active?.id ?? lastId);
+    location.hash = questionId === null ? 'catalog' : 'q-' + questionId;
   });
 }
 function make(tag, cls, content) {
@@ -86,7 +90,13 @@ function neighbor(id, q, arrow) {
 }
 function navigate() {
   if (!location.hash && !location.href.endsWith('#')) {
-    history.replaceState(null, '', '#q-' + (lastId ?? randomQuestion()));
+    if (lastId !== null) {
+      history.replaceState(null, '', '#q-' + lastId);
+    } else if (done.size) {
+      history.replaceState(null, '', '#q-' + randomCompletedQuestion());
+    } else {
+      history.replaceState(null, '', '#catalog');
+    }
   }
   const match = /^#q-(\d+)$/.exec(location.hash);
   const i = match ? questions.findIndex(q => q.id === Number(match[1])) : -1;
