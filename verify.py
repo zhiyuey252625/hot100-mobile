@@ -43,6 +43,9 @@ def values(head):
         head = head.next
     return result
 
+variant_index = globals().get("variant_index")
+tested_variants = set()
+
 def namespace(id):
     assert all(questions[id][k].strip() for k in (
         "title", "slug", "idea", "code", "cost",
@@ -50,7 +53,15 @@ def namespace(id):
     ))
     assert all(questions[id]["example"][k].strip() for k in ("input", "output", "explanation"))
     env = dict(ListNode=ListNode, TreeNode=TreeNode, Node=Node)
-    exec(compile(questions[id]["code"], f"题目 {id}", "exec"), env)
+    q = questions[id]
+    variants = q.get("variants", [])
+    assert len({v["title"] for v in variants}) == len(variants)
+    assert all(v[key].strip() for v in variants for key in ("title", "idea", "cost", "code"))
+    solution = q
+    if variant_index is not None and variant_index < len(variants):
+        solution = variants[variant_index]
+        tested_variants.add((id, variant_index))
+    exec(compile(solution["code"], f"题目 {id}", "exec"), env)
     covered.add(id)
     return env
 
@@ -216,4 +227,12 @@ changed(31, [1,3,2], [1,2,3])
 changed(31, [1,2,3], [3,2,1])
 check(287, 2, [1,3,4,2,2])
 assert covered == questions.keys(), sorted(questions.keys() - covered)
-print(f"PASS: {len(covered)} Python solutions; {len(groups)} topics.")
+if variant_index is None:
+    import runpy
+    count = 0
+    for index in range(max((len(q.get("variants", [])) for q in questions.values()), default=0)):
+        result = runpy.run_path(__file__, init_globals={"variant_index": index})
+        tested = result["tested_variants"]
+        assert tested == {(q["id"], index) for q in questions.values() if index < len(q.get("variants", []))}
+        count += len(tested)
+    print(f"PASS: {len(covered)} main Python solutions; {count} alternatives; {len(groups)} topics.")

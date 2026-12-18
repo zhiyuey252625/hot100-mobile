@@ -280,7 +280,15 @@ window.HOT100 = [
           "output": "5",
           "explanation": "选连续的 [3,2]。不能跳过 -5 把 4 和后面的 3、2 接起来，那样就不是一段了。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0053.maximum-subarray.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0053.maximum-subarray.html",
+        "variants": [
+          {
+            "title": "贪心：负贡献就丢掉",
+            "idea": "两个整数记录当前段和全局最佳。每读一个数先更新答案；当前段和小于 0 时清空，因为带着负前缀只会拖累下一段。全负数组也能正确取到最大单项。",
+            "cost": "O(n) 时间，O(1) 空间",
+            "code": "class Solution:\n    def maxSubArray(self, nums):\n        best = nums[0]\n        total = 0\n        for x in nums:\n            total += x\n            best = max(best, total)\n            if total < 0:\n                total = 0\n        return best\n"
+          }
+        ]
       },
       {
         "id": 56,
@@ -320,7 +328,15 @@ window.HOT100 = [
           "output": "nums 被改成 [2, 9, 4, 7]",
           "explanation": "每项向右挪一格，最右的 2 绕回最左。题目要改原数组。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0189.rotate-array.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0189.rotate-array.html",
+        "variants": [
+          {
+            "title": "辅助数组：按新下标写回",
+            "idea": "先复制一份旧数组，这样写回不会覆盖待移动的数字。旧下标 i 的元素落在 (i+k) % n。比三次反转直观，需要多存一份数组。",
+            "cost": "O(n) 时间，O(n) 空间",
+            "code": "class Solution:\n    def rotate(self, nums, k):\n        for i, x in enumerate(nums[:]):\n            nums[(i + k) % len(nums)] = x\n"
+          }
+        ]
       },
       {
         "id": 238,
@@ -405,7 +421,15 @@ window.HOT100 = [
           "output": "[2, 4, 6, 1, 9, 8]",
           "explanation": "从左上向右读完上边，再往下到右下角，沿底边向左读，所有格子只走一次。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0054.spiral-matrix.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0054.spiral-matrix.html",
+        "variants": [
+          {
+            "title": "逐圈模拟：每边走到拐角前",
+            "idea": "用圈数 offset 定位四条边。每边不读末端拐角，让下一边读它；如果中心剩下一行或一列，最后单独读。适合练习矩阵坐标。",
+            "cost": "O(mn) 时间，O(1) 额外空间，不计结果",
+            "code": "class Solution:\n    def spiralOrder(self, matrix):\n        m, n = len(matrix), len(matrix[0])\n        ans = []\n        for d in range(min(m, n) // 2):\n            b, r = m - 1 - d, n - 1 - d\n            ans.extend(matrix[d][j] for j in range(d, r))\n            ans.extend(matrix[i][r] for i in range(d, b))\n            ans.extend(matrix[b][j] for j in range(r, d, -1))\n            ans.extend(matrix[i][d] for i in range(b, d, -1))\n        d = min(m, n) // 2\n        if 2 * d < m and 2 * d < n:\n            if m <= n:\n                ans.extend(matrix[d][j] for j in range(d, n - d))\n            else:\n                ans.extend(matrix[i][d] for i in range(d, m - d))\n        return ans\n"
+          }
+        ]
       },
       {
         "id": 48,
@@ -470,7 +494,15 @@ window.HOT100 = [
           "output": "值为 8 的共享节点",
           "explanation": "两条链到 8 时汇成同一条尾巴。若只是各有一个值为 8 的节点、实际是两个对象，就不算交会。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0160.intersection-of-two-linked-lists.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0160.intersection-of-two-linked-lists.html",
+        "variants": [
+          {
+            "title": "哈希集合：存第一条链的节点",
+            "idea": "先把 A 上的节点对象记入集合，再沿 B 找第一个命中项。值相同不代表节点相同。比双指针直观，但占用额外空间。",
+            "cost": "O(m+n) 时间，O(m) 空间",
+            "code": "class Solution:\n    def getIntersectionNode(self, headA, headB):\n        seen = set()\n        while headA:\n            seen.add(headA)\n            headA = headA.next\n        while headB and headB not in seen:\n            headB = headB.next\n        return headB\n"
+          }
+        ]
       },
       {
         "id": 206,
@@ -490,7 +522,15 @@ window.HOT100 = [
           "output": "2 → 7 → 4",
           "explanation": "把每根箭头反过来。原尾节点 2 变成新头，原头 4 现在是尾节点。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0206.reverse-linked-list.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0206.reverse-linked-list.html",
+        "variants": [
+          {
+            "title": "递归返回新的链头",
+            "idea": "先翻转当前头之后的整段；然后把原本指向下一节点的箭头反过来，并清空原头的 next。链长时优先用迭代版，避免递归过深。",
+            "cost": "O(n) 时间，O(n) 递归栈空间",
+            "code": "class Solution:\n    def reverseList(self, head):\n        if not head or not head.next:\n            return head\n        second = head.next\n        new_head = self.reverseList(second)\n        second.next = head\n        head.next = None\n        return new_head\n"
+          }
+        ]
       },
       {
         "id": 234,
@@ -510,7 +550,15 @@ window.HOT100 = [
           "output": "True",
           "explanation": "反向读还是 5、2、8、2、5。中间那个 8 不需要找另一项与它配对。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0234.palindrome-linked-list.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0234.palindrome-linked-list.html",
+        "variants": [
+          {
+            "title": "快慢指针 + 反转后半链",
+            "idea": "快指针走两步，慢指针走一步，停在前半链尾。反转后半条链，逐项和前半比较，最后翻转回来。适合常量空间进阶。",
+            "cost": "O(n) 时间，O(1) 空间",
+            "code": "class Solution:\n    def isPalindrome(self, head):\n        if not head:\n            return True\n\n        def reverse(node):\n            previous = None\n            while node:\n                after = node.next\n                node.next = previous\n                previous, node = node, after\n            return previous\n\n        middle = fast = head\n        while fast.next and fast.next.next:\n            middle, fast = middle.next, fast.next.next\n\n        tail = reverse(middle.next)\n        left, right = head, tail\n        equal = True\n        while right:\n            if left.val != right.val:\n                equal = False\n                break\n            left, right = left.next, right.next\n\n        middle.next = reverse(tail)\n        return equal\n"
+          }
+        ]
       },
       {
         "id": 141,
@@ -570,7 +618,15 @@ window.HOT100 = [
           "output": "1 → 2 → 5 → 5 → 8 → 9",
           "explanation": "把两串接成整体有序的一串。两条链各有一个 5，两个都要保留。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0021.merge-two-sorted-lists.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0021.merge-two-sorted-lists.html",
+        "variants": [
+          {
+            "title": "递归归并",
+            "idea": "比较两个链头，选较小的当本轮链头，把剩余的合并结果接到后面。任何一条先用完就接上另一条。链很长时迭代更稳。",
+            "cost": "O(m+n) 时间，O(m+n) 递归栈空间",
+            "code": "class Solution:\n    def mergeTwoLists(self, list1, list2):\n        if not list1 or not list2:\n            return list1 or list2\n        if list1.val > list2.val:\n            list1, list2 = list2, list1\n        list1.next = self.mergeTwoLists(list1.next, list2)\n        return list1\n"
+          }
+        ]
       },
       {
         "id": 2,
@@ -650,7 +706,15 @@ window.HOT100 = [
           "output": "2 → 4 → 8 → 6 → 9",
           "explanation": "前三个是一整组，要倒过来；最后两个凑不够三个，所以仍是 6 在 9 前面。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0025.reverse-nodes-in-k-group.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0025.reverse-nodes-in-k-group.html",
+        "variants": [
+          {
+            "title": "递归按组翻转",
+            "idea": "先确认剩下的节点足够一组，再反转前 k 个，将原组头接到递归返回的下一组。k=1 时无需处理。组数很多时用主解法避免递归过深。",
+            "cost": "O(n) 时间，O(n/k) 递归栈空间",
+            "code": "class Solution:\n    def reverseKGroup(self, head, k):\n        if k == 1:\n            return head\n        end = head\n        for _ in range(k):\n            if not end:\n                return head\n            end = end.next\n        prev, node = None, head\n        while node is not end:\n            after = node.next\n            node.next = prev\n            prev, node = node, after\n        head.next = self.reverseKGroup(end, k)\n        return prev\n"
+          }
+        ]
       },
       {
         "id": 138,
@@ -670,7 +734,15 @@ window.HOT100 = [
           "output": "复制链 A′(4) → B′(9)，A′.random 指 B′，B′.random 指 B′",
           "explanation": "新节点保留同样的值和指向关系，但不能把任何箭头接回原来的 A 或 B。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0138.copy-list-with-random-pointer.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0138.copy-list-with-random-pointer.html",
+        "variants": [
+          {
+            "title": "交织原链和复制链",
+            "idea": "每个旧节点后面插入它的副本；副本的 random 指向旧 random 之后的副本；最后拆开两条链并恢复原链。省去映射表，但需要暂时修改原链。",
+            "cost": "O(n) 时间，O(1) 额外空间，不计新链",
+            "code": "class Solution:\n    def copyRandomList(self, head):\n        if not head:\n            return None\n        old = head\n        while old:\n            old.next = Node(old.val, old.next)\n            old = old.next.next\n        old = head\n        while old:\n            clone = old.next\n            if old.random:\n                clone.random = old.random.next\n            old = clone.next\n        old, result = head, head.next\n        while old:\n            clone = old.next\n            old.next = clone.next\n            old = old.next\n            clone.next = old.next if old else None\n        return result\n"
+          }
+        ]
       },
       {
         "id": 148,
@@ -690,7 +762,15 @@ window.HOT100 = [
           "output": "1 → 2 → 7 → 7",
           "explanation": "排序的是链表节点。两个值为 7 的节点都保留，返回排序后第一个节点。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0148.sort-list.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0148.sort-list.html",
+        "variants": [
+          {
+            "title": "自顶向下归并排序",
+            "idea": "用快慢指针把链一分为二，分别排序，再用双指针合并。比自底向上更容易理解，但需要递归栈，不能满足常量额外空间的进阶要求。",
+            "cost": "O(n log n) 时间，O(log n) 递归栈空间",
+            "code": "class Solution:\n    def sortList(self, head):\n        if not head or not head.next:\n            return head\n        slow, fast = head, head.next\n        while fast and fast.next:\n            slow, fast = slow.next, fast.next.next\n        right = slow.next\n        slow.next = None\n        a, b = self.sortList(head), self.sortList(right)\n        dummy = tail = ListNode()\n        while a and b:\n            if b.val < a.val:\n                a, b = b, a\n            tail.next, a = a, a.next\n            tail = tail.next\n        tail.next = a or b\n        return dummy.next\n"
+          }
+        ]
       },
       {
         "id": 23,
@@ -710,7 +790,15 @@ window.HOT100 = [
           "output": "1 → 2 → 3 → 4 → 6 → 8",
           "explanation": "每条链原本各自有序，现在要合成一条总的升序链。空链没有东西可合入。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0023.merge-k-sorted-lists.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0023.merge-k-sorted-lists.html",
+        "variants": [
+          {
+            "title": "分治：两两合并有序链表",
+            "idea": "把链表按两条一组归并，重复到只剩一条。每轮遍历的节点数最多是 N，链表数每轮减半。只读原始列表里的头引用，用一份队列管理待合并项。",
+            "cost": "O(k + N log(k+1)) 时间，O(k) 空间",
+            "code": "class Solution:\n    def mergeKLists(self, lists):\n        from collections import deque\n        pending = deque(lists)\n        if not pending:\n            return None\n        while len(pending) > 1:\n            a, b = pending.popleft(), pending.popleft()\n            dummy = tail = ListNode()\n            while a and b:\n                if a.val > b.val:\n                    a, b = b, a\n                tail.next, a = a, a.next\n                tail = tail.next\n            tail.next = a or b\n            pending.append(dummy.next)\n        return pending[0]\n"
+          }
+        ]
       },
       {
         "id": 146,
@@ -730,7 +818,15 @@ window.HOT100 = [
           "output": "两次 get 分别得到 40、-1",
           "explanation": "读过 4 以后，4 成了最近用过的；再放 9 时该赶走 7，所以最后查不到 7。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0146.lru-cache.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0146.lru-cache.html",
+        "variants": [
+          {
+            "title": "哈希表 + 手写双向链表",
+            "idea": "字典让键直接找到节点；链表从头到尾按新旧排序。访问时移动节点到队首，容量超出时从队尾删除。适合面试时讲清 OrderedDict 背后的操作。",
+            "cost": "每次平均 O(1) 时间，O(capacity) 空间",
+            "code": "class Entry:\n    def __init__(self, key=None, value=None):\n        self.key, self.value = key, value\n        self.prev = self.next = None\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.items = {}\n        self.newest, self.oldest = Entry(), Entry()\n        self.newest.next = self.oldest\n        self.oldest.prev = self.newest\n\n    def _unlink(self, node):\n        node.prev.next = node.next\n        node.next.prev = node.prev\n\n    def _insert_first(self, node):\n        node.prev, node.next = self.newest, self.newest.next\n        node.next.prev = self.newest.next = node\n\n    def get(self, key):\n        node = self.items.get(key)\n        if node is None:\n            return -1\n        self._unlink(node)\n        self._insert_first(node)\n        return node.value\n\n    def put(self, key, value):\n        node = self.items.get(key)\n        if node is None:\n            node = self.items[key] = Entry(key, value)\n        else:\n            self._unlink(node)\n            node.value = value\n        self._insert_first(node)\n        if len(self.items) > self.capacity:\n            evicted = self.oldest.prev\n            self._unlink(evicted)\n            del self.items[evicted.key]\n"
+          }
+        ]
       }
     ]
   },
@@ -875,7 +971,21 @@ window.HOT100 = [
           "output": "一种结果：[7, 4, 15, 2, null, 11]",
           "explanation": "用 7 作根，较小的 2、4 放左边，较大的 11、15 放右边，并让每个节点的两侧高度最多差 1。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0108.convert-sorted-array-to-binary-search-tree.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0108.convert-sorted-array-to-binary-search-tree.html",
+        "variants": [
+          {
+            "title": "队列：迭代构造左右区间",
+            "idea": "队列每项存一个待建节点及它负责的半开区间。取中点填当前节点，再为非空左右区间建孩子并入队。适合对照递归怎样改写为队列。",
+            "cost": "O(n) 时间，O(n) 额外空间",
+            "code": "class Solution:\n    def sortedArrayToBST(self, nums):\n        from collections import deque\n        if not nums:\n            return None\n        root = TreeNode(0)\n        pending = deque([(root, 0, len(nums))])\n        while pending:\n            node, lo, hi = pending.popleft()\n            mid = (lo + hi) // 2\n            node.val = nums[mid]\n            if lo < mid:\n                node.left = TreeNode(0)\n                pending.append((node.left, lo, mid))\n            if mid + 1 < hi:\n                node.right = TreeNode(0)\n                pending.append((node.right, mid + 1, hi))\n        return root\n"
+          },
+          {
+            "title": "递归切片：直接传左右子数组",
+            "idea": "取中点当根，把左半和右半的切片交给同一个函数。写法紧凑，切片复制比下标版本多。",
+            "cost": "O(n log(n+1)) 时间，O(n) 额外空间，不计新树",
+            "code": "class Solution:\n    def sortedArrayToBST(self, nums):\n        if not nums:\n            return None\n        mid = len(nums) // 2\n        return TreeNode(nums[mid],\n                        self.sortedArrayToBST(nums[:mid]),\n                        self.sortedArrayToBST(nums[mid + 1:]))\n"
+          }
+        ]
       },
       {
         "id": 98,
@@ -895,7 +1005,21 @@ window.HOT100 = [
           "output": "False",
           "explanation": "6 虽然比直接父节点 12 小，却在根 8 的右子树里；根的右子树每个值都要比 8 大。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0098.validate-binary-search-tree.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0098.validate-binary-search-tree.html",
+        "variants": [
+          {
+            "title": "中序结果列表",
+            "idea": "用栈中序遍历，把访问值收集到列表，再检查每一对相邻值是否严格递增。适合理解判定原理；主解法可直接比较而无需列表。",
+            "cost": "O(n) 时间，O(n) 空间",
+            "code": "class Solution:\n    def isValidBST(self, root):\n        ordered, stack = [], []\n        while root or stack:\n            while root:\n                stack.append(root)\n                root = root.left\n            node = stack.pop()\n            ordered.append(node.val)\n            root = node.right\n        return all(ordered[i-1] < ordered[i] for i in range(1, len(ordered)))\n"
+          },
+          {
+            "title": "递归中序：只记前一个值",
+            "idea": "先走左子树，再与上次访问的值比较，最后走右子树。一旦不递增立即返回。逻辑短，树极深时应选迭代版以免超过 Python 递归限制。",
+            "cost": "O(n) 时间，O(h) 递归栈空间",
+            "code": "class Solution:\n    def isValidBST(self, root):\n        previous = float('-inf')\n\n        def valid(node):\n            nonlocal previous\n            if not node:\n                return True\n            if not valid(node.left) or node.val <= previous:\n                return False\n            previous = node.val\n            return valid(node.right)\n\n        return valid(root)\n"
+          }
+        ]
       },
       {
         "id": 230,
@@ -955,7 +1079,15 @@ window.HOT100 = [
           "output": "沿右指针：8 → 3 → 2 → 5 → 9",
           "explanation": "按「先看自己、再左边、再右边」排成一条。所有节点的左指针要清空，原树直接改成这条链。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0114.flatten-binary-tree-to-linked-list.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0114.flatten-binary-tree-to-linked-list.html",
+        "variants": [
+          {
+            "title": "逆序先序：右、左、根",
+            "idea": "反向处理先序顺序，记住已展开链的头。每遇到一个节点就清空左指针、把右指针接到已建部分，再更新链头。极深的树使用迭代主解。",
+            "cost": "O(n) 时间，O(h) 递归栈空间",
+            "code": "class Solution:\n    def flatten(self, root):\n        following = None\n\n        def visit(node):\n            nonlocal following\n            if not node:\n                return\n            visit(node.right)\n            visit(node.left)\n            node.left = None\n            node.right = following\n            following = node\n\n        visit(root)\n"
+          }
+        ]
       },
       {
         "id": 105,
@@ -995,7 +1127,15 @@ window.HOT100 = [
           "output": "3",
           "explanation": "可走 4（根）→ -1，也可走 -1 → 4（左下角），右侧单独的 3 也是一条。只能顺着父到子的方向走。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0437.path-sum-iii.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0437.path-sum-iii.html",
+        "variants": [
+          {
+            "title": "枚举起点，再计算向下路径",
+            "idea": "遍历每个节点作为起点，再从该节点向下累加路径和。负数和零意味着达到目标后还要继续。方法直观，但树很深时耗时，提交优先选前缀和。",
+            "cost": "O(n²) 最坏时间，O(h) 空间；h 为树高",
+            "code": "class Solution:\n    def pathSum(self, root, targetSum):\n        answer = 0\n        starts = [root] if root else []\n        while starts:\n            start = starts.pop()\n            for child in (start.left, start.right):\n                if child:\n                    starts.append(child)\n            pending = [(start, 0)]\n            while pending:\n                node, before = pending.pop()\n                total = before + node.val\n                answer += total == targetSum\n                for child in (node.left, node.right):\n                    if child:\n                        pending.append((child, total))\n        return answer\n"
+          }
+        ]
       },
       {
         "id": 236,
@@ -1015,7 +1155,15 @@ window.HOT100 = [
           "output": "值为 3 的节点",
           "explanation": "从 1、5 分别往上找，最先共有的祖先是 3。8 也是祖先，但没 3 近。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0236.lowest-common-ancestor-of-a-binary-tree.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0236.lowest-common-ancestor-of-a-binary-tree.html",
+        "variants": [
+          {
+            "title": "后序递归：在两个分支找到目标",
+            "idea": "空节点或正好遇到 p、q 时直接返回。左右各返回一个非空节点，说明当前节点是分叉点；只有一侧返回时把它向上传。深树建议用主解法。",
+            "cost": "O(n) 时间，O(h) 递归栈空间",
+            "code": "class Solution:\n    def lowestCommonAncestor(self, root, p, q):\n        if root is None or root is p or root is q:\n            return root\n        left = self.lowestCommonAncestor(root.left, p, q)\n        right = self.lowestCommonAncestor(root.right, p, q)\n        return root if left and right else (left or right)\n"
+          }
+        ]
       },
       {
         "id": 124,
@@ -1060,7 +1208,15 @@ window.HOT100 = [
           "output": "2",
           "explanation": "左上三个 1 连成一座岛，右下三个 1 连成另一座。对角碰到不算相连，水是 0。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0200.number-of-islands.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0200.number-of-islands.html",
+        "variants": [
+          {
+            "title": "广度优先搜索：用队列淹没岛屿",
+            "idea": "每扫到未访问陆地，就计一座岛并用队列把连通的陆地全部标记。入队时就标记，避免同一个格子被多个邻居反复加入。会修改网格。",
+            "cost": "O(mn) 时间，O(mn) 空间",
+            "code": "class Solution:\n    def numIslands(self, grid):\n        from collections import deque\n        m, n = len(grid), len(grid[0])\n        islands = 0\n        for r in range(m):\n            for c in range(n):\n                if grid[r][c] != '1':\n                    continue\n                islands += 1\n                grid[r][c] = '0'\n                queue = deque([(r, c)])\n                while queue:\n                    i, j = queue.popleft()\n                    for a, b in ((i+1,j), (i-1,j), (i,j+1), (i,j-1)):\n                        if 0 <= a < m and 0 <= b < n and grid[a][b] == '1':\n                            grid[a][b] = '0'\n                            queue.append((a, b))\n        return islands\n"
+          }
+        ]
       },
       {
         "id": 994,
@@ -1185,7 +1341,15 @@ window.HOT100 = [
           "output": "[\"ag\",\"ah\",\"ai\",\"bg\",\"bh\",\"bi\",\"cg\",\"ch\",\"ci\"]",
           "explanation": "电话键 2 选 a、b、c 之一，键 4 再选 g、h、i 之一。每个结果按数字顺序取两个字母。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0017.letter-combinations-of-a-phone-number.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0017.letter-combinations-of-a-phone-number.html",
+        "variants": [
+          {
+            "title": "回溯：逐位选一个字母",
+            "idea": "路径列表一层放一个字母；到最后一位后拼成结果。返回时弹出字母，再尝试当前键的下一种选择。",
+            "cost": "O(k·4ᵏ) 时间，O(k) 额外空间，不计结果",
+            "code": "class Solution:\n    def letterCombinations(self, digits):\n        keys = ('abc','def','ghi','jkl','mno','pqrs','tuv','wxyz')\n        if not digits:\n            return []\n        path, ans = [], []\n\n        def visit(i):\n            if i == len(digits):\n                ans.append(''.join(path))\n                return\n            for char in keys[int(digits[i]) - 2]:\n                path.append(char)\n                visit(i + 1)\n                path.pop()\n\n        visit(0)\n        return ans\n"
+          }
+        ]
       },
       {
         "id": 39,
@@ -1265,7 +1429,15 @@ window.HOT100 = [
           "output": "[[\"n\",\"o\",\"o\",\"n\"], [\"n\",\"oo\",\"n\"], [\"noon\"]]",
           "explanation": "每一刀都切出连续片段，而且每段倒着读都一样。整串不切也是合法的一种。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0131.palindrome-partitioning.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0131.palindrome-partitioning.html",
+        "variants": [
+          {
+            "title": "回溯：现场检查回文",
+            "idea": "依次截取当前位置开头的候选，用反转判断是否回文；通过后才递归切后缀。代码短，省去预计算表，但会反复检查相同片段。",
+            "cost": "O(n²·2ⁿ) 时间上界，O(n) 额外空间，不计结果",
+            "code": "class Solution:\n    def partition(self, s):\n        path, ans = [], []\n\n        def visit(start):\n            if start == len(s):\n                ans.append(path[:])\n                return\n            for end in range(start + 1, len(s) + 1):\n                piece = s[start:end]\n                if piece == piece[::-1]:\n                    path.append(piece)\n                    visit(end)\n                    path.pop()\n\n        visit(0)\n        return ans\n"
+          }
+        ]
       },
       {
         "id": 51,
@@ -1310,7 +1482,15 @@ window.HOT100 = [
           "output": "2",
           "explanation": "7 不在数组里，应该插在 6 和 9 中间。9 原来所在的下标 2 就是插入点。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0035.search-insert-position.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0035.search-insert-position.html",
+        "variants": [
+          {
+            "title": "闭区间二分",
+            "idea": "候选区间是 [left,right]，两端都包含。中点不相等就把它排除；搜索结束时 left 恰好是保持升序的插入位置。",
+            "cost": "O(log n) 时间，O(1) 空间",
+            "code": "class Solution:\n    def searchInsert(self, nums, target):\n        left, right = 0, len(nums) - 1\n        while left <= right:\n            mid = (left + right) // 2\n            if nums[mid] == target:\n                return mid\n            if nums[mid] < target:\n                left = mid + 1\n            else:\n                right = mid - 1\n        return left\n"
+          }
+        ]
       },
       {
         "id": 74,
@@ -1410,7 +1590,15 @@ window.HOT100 = [
           "output": "9.0",
           "explanation": "想象把两组混成排序后的 2、4、8、10、12、20。共六个数，取中间两个 8 和 10 的平均。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0004.median-of-two-sorted-arrays.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0004.median-of-two-sorted-arrays.html",
+        "variants": [
+          {
+            "title": "找第 k 小：每轮排除一段",
+            "idea": "把中位数变成找合并后第 k 小。比较两边前 k//2 项的末尾，较小那边的这些数都排不到第 k，直接跳过。偶数长度要找中间两项。",
+            "cost": "O(log(m+n)) 时间，O(1) 空间",
+            "code": "class Solution:\n    def findMedianSortedArrays(self, nums1, nums2):\n        def kth(k):\n            a = b = 0\n            while True:\n                if a == len(nums1):\n                    return nums2[b + k - 1]\n                if b == len(nums2):\n                    return nums1[a + k - 1]\n                if k == 1:\n                    return min(nums1[a], nums2[b])\n                i = min(len(nums1), a + k // 2)\n                j = min(len(nums2), b + k // 2)\n                if nums1[i - 1] <= nums2[j - 1]:\n                    k -= i - a\n                    a = i\n                else:\n                    k -= j - b\n                    b = j\n\n        n = len(nums1) + len(nums2)\n        middle = kth(n // 2 + 1)\n        return middle if n % 2 else (kth(n // 2) + middle) / 2\n"
+          }
+        ]
       }
     ]
   },
@@ -1475,7 +1663,15 @@ window.HOT100 = [
           "output": "\"xyyyxyyyz\"",
           "explanation": "先把 3[y] 变成 yyy，得到 xyyy；整段重复两次，最后接外面的 z。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0394.decode-string.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0394.decode-string.html",
+        "variants": [
+          {
+            "title": "两个栈：次数与外层字符串分开存",
+            "idea": "读到左括号时把外层文本和重复次数分别压栈。读到右括号时，用重复后的当前段接回外层。从内到外展开；字符串拼接版短，输出很长时列表拼接更稳。",
+            "cost": "O(n + W + L²) 时间上界，O(n+W) 空间；W 为各嵌套展开长度之和，L 为输出长度",
+            "code": "class Solution:\n    def decodeString(self, s):\n        repetitions, prefixes = [], []\n        current, number = '', 0\n        for char in s:\n            if char.isdigit():\n                number = number * 10 + int(char)\n            elif char == '[':\n                repetitions.append(number)\n                prefixes.append(current)\n                current, number = '', 0\n            elif char == ']':\n                current = prefixes.pop() + current * repetitions.pop()\n            else:\n                current += char\n        return current\n"
+          }
+        ]
       },
       {
         "id": 739,
@@ -1540,7 +1736,15 @@ window.HOT100 = [
           "output": "8",
           "explanation": "按从大到小排是 8、8、4、2、1。两个 8 占两个名次，因此第二大仍是 8。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0215.kth-largest-element-in-an-array.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0215.kth-largest-element-in-an-array.html",
+        "variants": [
+          {
+            "title": "随机快速选择",
+            "idea": "把第 k 大换成升序下标 n−k。随机取分界值，把原数组当前区间分成小于、等于、大于三段，只继续处理目标所在的一段。大量重复值可被一次跳过；会改动数组。",
+            "cost": "期望 O(n) 时间，最坏 O(n²)，O(1) 空间",
+            "code": "class Solution:\n    def findKthLargest(self, nums, k):\n        from random import randint\n\n        target = len(nums) - k\n        lo, hi = 0, len(nums) - 1\n        while lo <= hi:\n            pivot = nums[randint(lo, hi)]\n            a = i = lo\n            b = hi\n            while i <= b:\n                if nums[i] < pivot:\n                    nums[a], nums[i] = nums[i], nums[a]\n                    a += 1\n                    i += 1\n                elif nums[i] > pivot:\n                    nums[b], nums[i] = nums[i], nums[b]\n                    b -= 1\n                else:\n                    i += 1\n            if a <= target <= b:\n                return pivot\n            if target < a:\n                hi = a - 1\n            else:\n                lo = b + 1\n"
+          }
+        ]
       },
       {
         "id": 347,
@@ -1560,7 +1764,15 @@ window.HOT100 = [
           "output": "[4, 7]，顺序不限",
           "explanation": "4 出现三次，7 两次，9 一次。要交最常见的两个不同数值，不是挑最大的两个数。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0347.top-k-frequent-elements.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0347.top-k-frequent-elements.html",
+        "variants": [
+          {
+            "title": "频次表 + 容量为 k 的小顶堆",
+            "idea": "先计数，再把 (频次, 数字) 放入小顶堆。超出 k 个时丢掉频次最低的候选。k 较小时适合用来练堆；最后只返回数字。",
+            "cost": "O(n + u log(k+1)) 时间，O(u) 空间；u 为不同值个数",
+            "code": "class Solution:\n    def topKFrequent(self, nums, k):\n        from collections import Counter\n        from heapq import heappop, heappush\n\n        heap = []\n        for value, count in Counter(nums).items():\n            heappush(heap, (count, value))\n            if len(heap) > k:\n                heappop(heap)\n        return [value for _, value in heap]\n"
+          }
+        ]
       },
       {
         "id": 295,
@@ -1605,7 +1817,15 @@ window.HOT100 = [
           "output": "5",
           "explanation": "在价格为 3 的那天买，之后在 8 卖，赚 5。最前面的 9 再高，也不能先卖后买。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0121.best-time-to-buy-and-sell-stock.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0121.best-time-to-buy-and-sell-stock.html",
+        "variants": [
+          {
+            "title": "动态规划：持有 / 未持有",
+            "idea": "每一天保留两种最佳余额。持有时可沿用旧状态或今天才买；未持有时可沿用旧状态或今天卖出。买入转移不使用卖出收益，所以最多一笔交易。",
+            "cost": "O(n) 时间，O(1) 空间",
+            "code": "class Solution:\n    def maxProfit(self, prices):\n        holding, cash = -prices[0], 0\n        for price in prices:\n            cash = max(cash, holding + price)\n            holding = max(holding, -price)\n        return cash\n"
+          }
+        ]
       },
       {
         "id": 55,
@@ -1645,7 +1865,15 @@ window.HOT100 = [
           "output": "2",
           "explanation": "可以先从下标 0 跳到 1，再跳到 5。虽然第一步最多能跳两格，也可以只跳一格；一次跳不到终点。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0045.jump-game-ii.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0045.jump-game-ii.html",
+        "variants": [
+          {
+            "title": "动态规划：更新所有可落地的位置",
+            "idea": "dp[i] 记到 i 的最少跳数。每个能到的位置都向后更新它能跳到的下一批位置。思路容易推导，但长跳会重复更新许多位置，正式提交优先选贪心。",
+            "cost": "O(n²) 时间上界，O(n) 空间",
+            "code": "class Solution:\n    def jump(self, nums):\n        steps = [len(nums)] * len(nums)\n        steps[0] = 0\n        for i, reach in enumerate(nums):\n            stop = min(len(nums), i + reach + 1)\n            for j in range(i + 1, stop):\n                steps[j] = min(steps[j], steps[i] + 1)\n        return steps[-1]\n"
+          }
+        ]
       },
       {
         "id": 763,
@@ -1665,7 +1893,15 @@ window.HOT100 = [
           "output": "[3, 3, 1]",
           "explanation": "可切成 aba、cdc、f。比如若把第一个 a 单独切出去，两个 a 会分到不同段，这不允许。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0763.partition-labels.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0763.partition-labels.html",
+        "variants": [
+          {
+            "title": "记录首尾位置并合并区间",
+            "idea": "每种字母出现的最左、最右位置之间不能切开。按起点处理这些区间，把重叠的合成一段。适合联系「合并区间」。",
+            "cost": "O(n + u log(u+1)) 时间，O(u) 空间；u 为字母种数",
+            "code": "class Solution:\n    def partitionLabels(self, s):\n        bounds = {}\n        for i, char in enumerate(s):\n            first = bounds[char][0] if char in bounds else i\n            bounds[char] = (first, i)\n        merged = []\n        for left, right in sorted(bounds.values()):\n            if merged and left <= merged[-1][1]:\n                start, end = merged[-1]\n                merged[-1] = (start, max(end, right))\n            else:\n                merged.append((left, right))\n        return [right - left + 1 for left, right in merged]\n"
+          }
+        ]
       }
     ]
   },
@@ -1690,7 +1926,15 @@ window.HOT100 = [
           "output": "5",
           "explanation": "按每一步走几级列出来：1+1+1+1、1+1+2、1+2+1、2+1+1、2+2。顺序不同算不同走法。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0070.climbing-stairs.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0070.climbing-stairs.html",
+        "variants": [
+          {
+            "title": "完整动态规划表",
+            "idea": "dp[i] 记录到第 i 阶的走法数。第 0 阶和第 1 阶各有一种；之后把前两项相加。适合先把递推过程写出来再做滚动优化。",
+            "cost": "O(n) 时间，O(n) 空间",
+            "code": "class Solution:\n    def climbStairs(self, n):\n        ways = [1] * (n + 1)\n        for i in range(2, n + 1):\n            ways[i] = ways[i - 1] + ways[i - 2]\n        return ways[n]\n"
+          }
+        ]
       },
       {
         "id": 118,
@@ -1730,7 +1974,21 @@ window.HOT100 = [
           "output": "16",
           "explanation": "选下标 0、2、4 的三间，拿到 4+7+5。它们彼此不挨着，不能再把紧邻的房子也算上。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0198.house-robber.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0198.house-robber.html",
+        "variants": [
+          {
+            "title": "动态规划表：记录每个前缀的答案",
+            "idea": "dp[i] 是前 i 间最多拿多少。跳过当前房接 dp[i−1]，抢当前房接 dp[i−2]。保留整张表便于手推，也能据此回溯选择。",
+            "cost": "O(n) 时间，O(n) 空间",
+            "code": "class Solution:\n    def rob(self, nums):\n        best = [0] * (len(nums) + 1)\n        for i, money in enumerate(nums, 1):\n            earlier = best[i - 2] if i >= 2 else 0\n            best[i] = max(best[i - 1], earlier + money)\n        return best[-1]\n"
+          },
+          {
+            "title": "两种状态：这间抢或不抢",
+            "idea": "跳过当前房时，上一间可以抢也可以不抢；抢当前房时，上一间只能跳过。适合练习按最后一个决策拆状态。",
+            "cost": "O(n) 时间，O(1) 空间",
+            "code": "class Solution:\n    def rob(self, nums):\n        skip = take = 0\n        for money in nums:\n            skip, take = max(skip, take), skip + money\n        return max(skip, take)\n"
+          }
+        ]
       },
       {
         "id": 279,
@@ -1750,7 +2008,15 @@ window.HOT100 = [
           "output": "2",
           "explanation": "18 不是平方数，所以一个不够；9+9 正好凑出 18。要数项数，重复出现的 9 分别算一项。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0279.perfect-squares.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0279.perfect-squares.html",
+        "variants": [
+          {
+            "title": "先遍历金额，再枚举最后一个平方数",
+            "idea": "对每个金额 x，枚举可作为最后一项的平方数。剩下的金额更小，答案已知。可和主解法对比两层循环交换后状态含义的变化。",
+            "cost": "O(n√n) 时间，O(n) 空间",
+            "code": "class Solution:\n    def numSquares(self, n):\n        from math import isqrt\n        dp = [0] + [n] * n\n        for total in range(1, n + 1):\n            for base in range(1, isqrt(total) + 1):\n                dp[total] = min(dp[total], 1 + dp[total - base * base])\n        return dp[n]\n"
+          }
+        ]
       },
       {
         "id": 322,
@@ -1770,7 +2036,15 @@ window.HOT100 = [
           "output": "2",
           "explanation": "两个 4 就够。要是先拿最大的 6，剩下得用两个 1，会多拿一枚。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0322.coin-change.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0322.coin-change.html",
+        "variants": [
+          {
+            "title": "先遍历金额，再枚举最后一枚硬币",
+            "idea": "每次把一枚硬币看成最后加进去的面额；用更小金额的最优解加一。无解用 amount+1 表示。适合从最后一步推导。",
+            "cost": "O(A·C) 时间，O(A) 空间",
+            "code": "class Solution:\n    def coinChange(self, coins, amount):\n        impossible = amount + 1\n        fewest = [0] + [impossible] * amount\n        for total in range(1, amount + 1):\n            for coin in coins:\n                if coin <= total:\n                    fewest[total] = min(fewest[total], fewest[total - coin] + 1)\n        return -1 if fewest[amount] == impossible else fewest[amount]\n"
+          }
+        ]
       },
       {
         "id": 139,
@@ -1790,7 +2064,21 @@ window.HOT100 = [
           "output": "True",
           "explanation": "从左到右切成 blue、blue、bird，一个词可以用两次，但中间不能跳过任何字母。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0139.word-break.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0139.word-break.html",
+        "variants": [
+          {
+            "title": "按右端点判断前缀能否切开",
+            "idea": "用哈希集合查单词。固定待验证前缀的右端，向左找一个已能切开的分界点；分界点到右端必须是词典中的词。限制检查范围为最长词长。",
+            "cost": "最坏 O(nL² + D) 时间，O(n + D) 空间；L 为最长词长，D 为词典总字符数，切片和哈希也计入",
+            "code": "class Solution:\n    def wordBreak(self, s, wordDict):\n        words = set(wordDict)\n        limit = max(map(len, words), default=0)\n        possible = [True] + [False] * len(s)\n        for end in range(1, len(s) + 1):\n            for start in range(max(0, end - limit), end):\n                if possible[start] and s[start:end] in words:\n                    possible[end] = True\n                    break\n        return possible[-1]\n"
+          },
+          {
+            "title": "回溯 + 记忆化",
+            "idea": "从当前切分点试每个能接上的词。用缓存记住这个位置之后能否切开，避免不同的前缀重复搜索同一个后缀。",
+            "cost": "最坏 O(n·D) 时间，O(n) 额外空间；D 为词典总字符数",
+            "code": "class Solution:\n    def wordBreak(self, s, wordDict):\n        from functools import cache\n\n        @cache\n        def can(start):\n            if start == len(s):\n                return True\n            for word in wordDict:\n                if s.startswith(word, start) and can(start + len(word)):\n                    return True\n            return False\n\n        return can(0)\n"
+          }
+        ]
       },
       {
         "id": 300,
@@ -1810,7 +2098,15 @@ window.HOT100 = [
           "output": "3",
           "explanation": "可选下标 1、4、5 的 2、3、8。允许跳过元素，但两个相等的 2 不能都拿来当作严格递增的一部分。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0300.longest-increasing-subsequence.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0300.longest-increasing-subsequence.html",
+        "variants": [
+          {
+            "title": "动态规划：枚举前一个位置",
+            "idea": "dp[i] 是以 nums[i] 收尾的最长长度。枚举所有位置 j<i，只有 nums[j]<nums[i] 才能把当前数接上去。最适合先理解子序列怎么接。",
+            "cost": "O(n²) 时间，O(n) 空间",
+            "code": "class Solution:\n    def lengthOfLIS(self, nums):\n        ending = [1] * len(nums)\n        for i, value in enumerate(nums):\n            for j in range(i):\n                if nums[j] < value:\n                    ending[i] = max(ending[i], ending[j] + 1)\n        return max(ending, default=0)\n"
+          }
+        ]
       },
       {
         "id": 152,
@@ -1850,7 +2146,21 @@ window.HOT100 = [
           "output": "True",
           "explanation": "总和 14，要分成两组各 7；可以把 2 和 5 放一组，3 和 4 放另一组。每个元素只分配一次。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0416.partition-equal-subset-sum.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0416.partition-equal-subset-sum.html",
+        "variants": [
+          {
+            "title": "数值背包：容量内最多装多少",
+            "idea": "把数字同时当重量和价值，dp[c] 记录容量 c 内能装出的最大和。每项倒序更新，最后最大和等于目标便可平分。",
+            "cost": "O(nS) 时间，O(S) 空间；S 为总和的一半",
+            "code": "class Solution:\n    def canPartition(self, nums):\n        total = sum(nums)\n        if total % 2:\n            return False\n        half = total // 2\n        best = [0] * (half + 1)\n        for x in nums:\n            for capacity in range(half, x - 1, -1):\n                best[capacity] = max(best[capacity], x + best[capacity - x])\n        return best[-1] == half\n"
+          },
+          {
+            "title": "二维布尔背包：逐行记录选或不选",
+            "idea": "每行表示多看一个数。上一行已能凑到 s 就不选；若上一行能凑到 s−x 就选 x。逐行版本更容易看出每个数只能用一次。",
+            "cost": "O(nS) 时间，O(nS) 空间；S 为总和的一半",
+            "code": "class Solution:\n    def canPartition(self, nums):\n        total = sum(nums)\n        if total % 2:\n            return False\n        half = total // 2\n        table = [[True] + [False] * half for _ in range(len(nums) + 1)]\n        for i, x in enumerate(nums, 1):\n            for s in range(1, half + 1):\n                table[i][s] = table[i - 1][s] or (s >= x and table[i - 1][s - x])\n        return table[-1][-1]\n"
+          }
+        ]
       },
       {
         "id": 32,
@@ -1870,7 +2180,15 @@ window.HOT100 = [
           "output": "4",
           "explanation": "下标 3 到 6 的 (()) 是合法的连续四个字符。前面的 () 与它隔着多余的右括号，不能拼起来。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0032.longest-valid-parentheses.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0032.longest-valid-parentheses.html",
+        "variants": [
+          {
+            "title": "动态规划：记录以当前位置结尾的长度",
+            "idea": "遇到右括号，先跳过前一个位置结尾的合法段，再检查更前方能否找到左括号。匹配以后加上这一对和可能紧接在左侧的合法段。",
+            "cost": "O(n) 时间，O(n) 空间",
+            "code": "class Solution:\n    def longestValidParentheses(self, s):\n        dp = [0] * len(s)\n        for i in range(1, len(s)):\n            left = i - dp[i - 1] - 1\n            if s[i] == ')' and left >= 0 and s[left] == '(':\n                dp[i] = 2 + dp[i - 1]\n                if left:\n                    dp[i] += dp[left - 1]\n        return max(dp, default=0)\n"
+          }
+        ]
       }
     ]
   },
@@ -1895,7 +2213,27 @@ window.HOT100 = [
           "output": "4",
           "explanation": "从左上出发要走三次右和一次下。唯一一次「下」可以落在四个不同的时机，得到四条路。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0062.unique-paths.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0062.unique-paths.html",
+        "variants": [
+          {
+            "title": "二维动态规划：逐格加总",
+            "idea": "到达边缘的格子只有一种走法；内部格的走法数等于上方加左方。保留整张表，适合看清路径计数来自哪里。",
+            "cost": "O(mn) 时间，O(mn) 空间",
+            "code": "class Solution:\n    def uniquePaths(self, m, n):\n        paths = [[1] * n for _ in range(m)]\n        for r in range(1, m):\n            for c in range(1, n):\n                paths[r][c] = paths[r - 1][c] + paths[r][c - 1]\n        return paths[-1][-1]\n"
+          },
+          {
+            "title": "滚动动态规划：只留一行",
+            "idea": "从左往右更新。当前位置的旧值是上方走法数，左边的新值是左方走法数。状态和二维版本一样，只减少存储。",
+            "cost": "O(mn) 时间，O(min(m,n)) 空间",
+            "code": "class Solution:\n    def uniquePaths(self, m, n):\n        rows, cols = sorted((m, n), reverse=True)\n        paths = [1] * cols\n        for _ in range(1, rows):\n            for c in range(1, cols):\n                paths[c] += paths[c - 1]\n        return paths[-1]\n"
+          },
+          {
+            "title": "记忆化搜索：从终点反推来路",
+            "idea": "要到 (r,c) 只能从上方或左方来，边缘直接返回 1。缓存每个坐标的答案，避免重复递归。和二维表是同一个递推关系，求值顺序相反。",
+            "cost": "O(mn) 时间，O(mn) 空间",
+            "code": "class Solution:\n    def uniquePaths(self, m, n):\n        from functools import cache\n\n        @cache\n        def ways(r, c):\n            if r == 0 or c == 0:\n                return 1\n            return ways(r - 1, c) + ways(r, c - 1)\n\n        return ways(m - 1, n - 1)\n"
+          }
+        ]
       },
       {
         "id": 64,
@@ -1915,7 +2253,15 @@ window.HOT100 = [
           "output": "8",
           "explanation": "走下、右、右，经过的格子依次为 2、1、2、3。起点和终点的数也要加进去。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0064.minimum-path-sum.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0064.minimum-path-sum.html",
+        "variants": [
+          {
+            "title": "滚动数组：保留原网格",
+            "idea": "一行数组保存累计代价。从左向右更新；当前位置旧值来自上方，左边新值来自左方。用无穷大隔开越界状态。",
+            "cost": "O(mn) 时间，O(n) 空间",
+            "code": "class Solution:\n    def minPathSum(self, grid):\n        costs = [float('inf')] * (len(grid[0]) + 1)\n        costs[1] = 0\n        for row in grid:\n            for j, value in enumerate(row, 1):\n                costs[j] = value + min(costs[j], costs[j - 1])\n        return costs[-1]\n"
+          }
+        ]
       },
       {
         "id": 5,
@@ -1955,7 +2301,15 @@ window.HOT100 = [
           "output": "3",
           "explanation": "两个串都能按原顺序挑出 acd，也能挑出 bcd。但 a 和 b 在两边顺序相反，不能把四个字母都留下。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/1143.longest-common-subsequence.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/1143.longest-common-subsequence.html",
+        "variants": [
+          {
+            "title": "二维动态规划：比较两个前缀",
+            "idea": "dp[i][j] 表示两个字符串分别取前 i、j 个字符时的答案。同字符接左上角加一，不同时在上方和左方取最大。适合作为滚动数组的入门版。",
+            "cost": "O(mn) 时间，O(mn) 空间",
+            "code": "class Solution:\n    def longestCommonSubsequence(self, text1, text2):\n        dp = [[0] * (len(text2) + 1) for _ in range(len(text1) + 1)]\n        for i, a in enumerate(text1, 1):\n            for j, b in enumerate(text2, 1):\n                if a == b:\n                    dp[i][j] = 1 + dp[i - 1][j - 1]\n                else:\n                    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n        return dp[-1][-1]\n"
+          }
+        ]
       },
       {
         "id": 72,
@@ -2020,7 +2374,21 @@ window.HOT100 = [
           "output": "6",
           "explanation": "五个数里，6 出现三次，严格超过一半。本题保证有这样的值，不只是要挑出现次数最多的。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0169.majority-element.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0169.majority-element.html",
+        "variants": [
+          {
+            "title": "哈希计数",
+            "idea": "逐个累加出现次数。当某个值的次数超过数组长度的一半时即可返回。容易理解，但要保存不同数字的计数。",
+            "cost": "平均 O(n) 时间，O(u) 空间；u 为不同值个数",
+            "code": "class Solution:\n    def majorityElement(self, nums):\n        count = {}\n        for number in nums:\n            count[number] = count.get(number, 0) + 1\n            if count[number] > len(nums) // 2:\n                return number\n"
+          },
+          {
+            "title": "排序后取中间值",
+            "idea": "占一半以上的数字排序后必然覆盖中间下标。用 sorted 可以保留输入，但会构造副本。",
+            "cost": "O(n log n) 时间，O(n) 空间",
+            "code": "class Solution:\n    def majorityElement(self, nums):\n        return sorted(nums)[len(nums) // 2]\n"
+          }
+        ]
       },
       {
         "id": 75,
@@ -2040,7 +2408,15 @@ window.HOT100 = [
           "output": "nums 被改成 [0, 0, 1, 2, 2]",
           "explanation": "把 0 全放前面，1 居中，2 全放后面。只能改动原有数组，不能把元素增删。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0075.sort-colors.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0075.sort-colors.html",
+        "variants": [
+          {
+            "title": "计数排序：两趟扫描",
+            "idea": "第一趟数清 0、1、2 各有几个；第二趟按顺序写回。比单趟三路划分好写，但不能满足单趟进阶要求。",
+            "cost": "O(n) 时间，O(1) 空间",
+            "code": "class Solution:\n    def sortColors(self, nums):\n        counts = [0, 0, 0]\n        for value in nums:\n            counts[value] += 1\n        i = 0\n        for value, count in enumerate(counts):\n            for _ in range(count):\n                nums[i] = value\n                i += 1\n"
+          }
+        ]
       },
       {
         "id": 31,
@@ -2080,7 +2456,15 @@ window.HOT100 = [
           "output": "3",
           "explanation": "数组长 5，元素都在 1 到 4 之间；3 在不同位置出现了两次。只交这个重复的数，并且不能修改数组。"
         },
-        "codeThinkingUrl": "https://programmercarl.com/hot100/0287.find-the-duplicate-number.html"
+        "codeThinkingUrl": "https://programmercarl.com/hot100/0287.find-the-duplicate-number.html",
+        "variants": [
+          {
+            "title": "按值域二分，数有多少值不大于中点",
+            "idea": "若不大于 mid 的数超过 mid 个，1 到 mid 的槽位不够放，重复值在下半；否则去上半找。不改数组，代价是每轮都要扫一遍。",
+            "cost": "O(n log n) 时间，O(1) 空间",
+            "code": "class Solution:\n    def findDuplicate(self, nums):\n        lo, hi = 1, len(nums) - 1\n        while lo < hi:\n            mid = (lo + hi) // 2\n            count = sum(value <= mid for value in nums)\n            if count > mid:\n                hi = mid\n            else:\n                lo = mid + 1\n        return lo\n"
+          }
+        ]
       }
     ]
   }

@@ -134,6 +134,7 @@ function navigate() {
   $('official').href = 'https://leetcode.cn/problems/' + active.slug + '/description/';
   $('codeThinking').href = active.codeThinkingUrl;
   $('copyStatus').textContent = '';
+  drawAlternatives(active.variants || []);
   drawDone();
   neighbor('prev', questions[i-1], '←');
   neighbor('next', questions[i+1], '→');
@@ -148,19 +149,43 @@ $('done').addEventListener('click', () => {
   catch { persistent = false; }
   drawDone();
 });
-$('copy').addEventListener('click', async () => {
+function drawAlternatives(variants) {
+  const list = $('variantList');
+  $('alternatives').hidden = !variants.length;
+  list.replaceChildren();
+  for (const variant of variants) {
+    const detail = make('details', 'variant');
+    const toolbar = make('div', 'codehead');
+    const copy = make('button', '', '复制此解法');
+    const status = make('p', 'hint copy-status');
+    const pre = make('pre');
+    const code = make('code', '', variant.code);
+    copy.type = 'button';
+    status.setAttribute('role', 'status');
+    pre.tabIndex = 0;
+    pre.setAttribute('aria-label', variant.title + '的 Python 代码');
+    copy.addEventListener('click', () => copyCode(code, status));
+    toolbar.append(make('span', 'hint', 'Python 3'), copy);
+    pre.append(code);
+    detail.append(make('summary', '', variant.title), make('p', '', variant.idea),
+      make('p', 'hint', '复杂度：' + variant.cost), toolbar, status, pre);
+    list.append(detail);
+  }
+}
+async function copyCode(code, status) {
   try {
-    await navigator.clipboard.writeText(active.code);
-    $('copyStatus').textContent = '已复制。';
+    await navigator.clipboard.writeText(code.textContent);
+    status.textContent = '已复制。';
   } catch {
     const range = document.createRange();
-    range.selectNodeContents($('code'));
+    range.selectNodeContents(code);
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    $('copyStatus').textContent = '自动复制不可用，已选中代码，请手动复制。';
+    status.textContent = '自动复制不可用，已选中代码，请手动复制。';
   }
-});
+}
+$('copy').addEventListener('click', () => copyCode($('code'), $('copyStatus')));
 addEventListener('hashchange', navigate);
 navigate();
 if ('serviceWorker' in navigator && ['https:', 'http:'].includes(location.protocol)) {

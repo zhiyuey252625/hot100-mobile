@@ -59,7 +59,10 @@ button[aria-pressed=true]{background:#e1f2e8;border-color:#81b298}
 .codehead{margin-top:17px}
 .codehead h3{margin:0}
 pre{max-width:100%;overflow:auto;background:#14251f;color:#e1f2e7;padding:14px;border-radius:10px;margin:8px 0 0;font:14px/1.55 Consolas,"SFMono-Regular",monospace;tab-size:4}
-#copyStatus:empty{display:none}
+#copyStatus:empty,.copy-status:empty{display:none}
+.variant{margin-top:10px;padding:0 12px 12px;border:1px solid var(--line);border-radius:10px}
+.variant:not([open]){padding-bottom:0}
+.variant summary{min-height:44px;padding:10px 0;cursor:pointer;color:var(--accent);font-weight:700}
 #neighbors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 #neighbors a{display:flex;align-items:center;min-height:44px}
 #next{text-align:right;justify-content:flex-end;grid-column:2}
