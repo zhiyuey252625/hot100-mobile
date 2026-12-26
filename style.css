@@ -31,6 +31,9 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent)}
 a{color:var(--accent);text-underline-offset:3px}
 .row{display:grid;grid-template-columns:3.55rem minmax(0,1fr) auto;gap:7px;align-items:center;padding:10px 12px;min-height:48px;text-decoration:none;color:var(--ink)}
 .row:hover,.row:focus-visible{background:#f1f8f3}
+.priority-row{background:#fff5dc;box-shadow:inset 3px 0 #a46119}
+.priority-row:hover,.priority-row:focus-visible{background:#ffedbf}
+.priority-badge{display:inline-block;border-radius:4px;padding:0 5px;background:#ffe3a3;color:#613610;font-size:.72rem;font-weight:700;white-space:nowrap}
 .id{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
 .label{overflow-wrap:anywhere}
 .level{font-size:.73rem;border-radius:99px;padding:2px 7px;white-space:nowrap}

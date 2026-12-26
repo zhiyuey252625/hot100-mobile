@@ -6,6 +6,8 @@ const levels = {EASY:'简单', MEDIUM:'中等', HARD:'困难'};
 const storageKey = 'hot100-mobile-progress-v1';
 const lastKey = 'hot100-mobile-last-question';
 const ids = new Set(questions.map(q => q.id));
+// The priority study list uses LeetCode problem IDs, independent of catalog grouping.
+const priorityIds = new Set([49, 15, 42, 3, 76, 48, 25, 146, 199, 200, 22, 20, 215, 55, 121, 139, 300, 1143, 64, 72]);
 let done = new Set();
 let persistent = true;
 let scroll = 0;
@@ -42,8 +44,10 @@ function renderCatalog() {
   const query = $('query').value.trim().toLowerCase().replace(/^#/, '');
   const group = $('group').value;
   const pending = $('pending').checked;
+  const priorityOnly = $('priorityOnly').checked;
   const selected = questions.filter(q =>
     (!group || group === q.group) && (!pending || !done.has(q.id)) &&
+    (!priorityOnly || priorityIds.has(q.id)) &&
     (!query || [String(q.id), q.title.toLowerCase(), q.group, q.slug].some(s => s.includes(query))));
   $('progress').textContent = '已完成 ' + done.size + ' / ' + questions.length;
   $('result').textContent = '显示 ' + selected.length + ' 道题' +
@@ -57,11 +61,14 @@ function renderCatalog() {
     const list = make('ul', 'rows');
     for (const q of rows) {
       const li = make('li');
-      const a = make('a', 'row');
+      const priority = priorityIds.has(q.id);
+      const a = make('a', priority ? 'row priority-row' : 'row');
       a.href = '#q-' + q.id;
-      a.append(make('span', 'id', '#' + q.id), make('span', 'label', q.title),
+      const label = make('span', 'label', q.title);
+      if (priority) label.append(' ', make('span', 'priority-badge', '必掌握'));
+      a.append(make('span', 'id', '#' + q.id), label,
         make('span', 'level ' + q.level, (done.has(q.id) ? '✓ ' : '') + levels[q.level]));
-      if (done.has(q.id)) a.setAttribute('aria-label', q.title + '，已完成');
+      if (done.has(q.id)) a.setAttribute('aria-label', q.title + (priority ? '，必掌握' : '') + '，已完成');
       li.append(a);
       list.append(li);
     }
@@ -75,6 +82,7 @@ for (const g of groups) $('group').add(new Option(g.name, g.name));
 $('query').addEventListener('input', renderCatalog);
 $('group').addEventListener('change', renderCatalog);
 $('pending').addEventListener('change', renderCatalog);
+$('priorityOnly').addEventListener('change', renderCatalog);
 function drawDone() {
   const checked = done.has(active.id);
   $('done').textContent = checked ? '✓ 已完成' : '标记完成';
