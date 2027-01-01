@@ -51,11 +51,16 @@ a{color:var(--accent);text-underline-offset:3px}
 .worked dl div{display:grid;grid-template-columns:3.25em minmax(0,1fr);gap:6px;padding:4px 0}
 .worked dt{font-weight:700}
 .worked dd{margin:0;overflow-wrap:anywhere}
-.idea-grid{display:grid;gap:0;margin:12px 0 0;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#f5faf6}
-.idea-grid div{padding:11px 0}
-.idea-grid div+div{border-top:1px solid var(--line)}
-.idea-grid dt{font-weight:700;color:var(--accent)}
-.idea-grid dd{margin:3px 0 0}
+.walkthrough{margin:10px 0 0;padding:4px 12px 4px 35px;border:1px solid var(--line);border-radius:12px;background:#f5faf6}
+.walkthrough li{padding:8px 0;overflow-wrap:anywhere}
+.walkthrough li+li{border-top:1px solid var(--line)}
+.walkthrough li::marker{font-weight:700;color:var(--accent)}
+.line-jump{padding:3px 7px;min-height:32px;margin-top:3px;white-space:nowrap;font-size:.8rem}
+.code-line{display:inline-block;min-width:100%}
+.code-line::before{content:attr(data-number);display:inline-block;width:3ch;margin-right:12px;text-align:right;color:#a2bbad;user-select:none}
+.code-active,.code-active::before{background:#354f43;color:#fff}
+.code-active:focus-visible{outline:2px solid #9ddcb8;outline-offset:-2px}
+#codeNote{padding:8px 10px;border-radius:8px;background:#fff5dc}
 .actions{margin-top:12px}
 button{cursor:pointer;font-size:.9rem;color:var(--accent);font-weight:700}
 button[aria-pressed=true]{background:#e1f2e8;border-color:#81b298}

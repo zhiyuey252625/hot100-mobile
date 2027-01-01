@@ -127,7 +127,7 @@ function navigate() {
   $('detail').hidden = false;
   document.title = active.title + ' · Hot 100';
   $('meta').textContent = '#' + active.id + '　·　' + active.group + '　·　' + levels[active.level];
-  for (const id of ['title','idea','cost','code','plain']) {
+  for (const id of ['title','cost','plain']) {
     const field = $(id);
     if (field) field.textContent = active[id] || '';
   }
@@ -135,10 +135,9 @@ function navigate() {
     const field = $(id);
     if (field) field.textContent = active.example?.[key] || '';
   }
-  for (const id of ['structure','method','steps','pitfall']) {
-    const field = $(id);
-    if (field) field.textContent = active[id] || '';
-  }
+  $('codeNote').hidden = !active.codeNote;
+  $('codeNote').textContent = active.codeNote || '';
+  drawSolution(active, $('walkthrough'), $('code'));
   $('official').href = 'https://leetcode.cn/problems/' + active.slug + '/description/';
   $('codeThinking').href = active.codeThinkingUrl;
   $('copyStatus').textContent = '';
@@ -157,6 +156,39 @@ $('done').addEventListener('click', () => {
   catch { persistent = false; }
   drawDone();
 });
+function drawSolution(solution, walkthrough, code) {
+  const lines = [];
+  let highlighted;
+  const fragment = document.createDocumentFragment();
+  for (const [i, value] of solution.code.split('\n').entries()) {
+    if (i) fragment.append('\n');
+    const line = make('span', 'code-line', value);
+    line.dataset.number = i + 1;
+    lines.push(line);
+    fragment.append(line);
+  }
+  code.replaceChildren(fragment);
+  const steps = solution.walkthrough.map(({line: number, text}) => {
+    const step = make('li', '', text + ' ');
+    const jump = make('button', 'line-jump', '第 ' + number + ' 行');
+    jump.type = 'button';
+    jump.addEventListener('click', () => {
+      if (highlighted) {
+        highlighted.classList.remove('code-active');
+        highlighted.removeAttribute('tabindex');
+      }
+      highlighted = lines[number - 1];
+      highlighted.classList.add('code-active');
+      code.parentElement.scrollLeft = 0;
+      highlighted.tabIndex = -1;
+      highlighted.focus({preventScroll:true});
+      highlighted.scrollIntoView({block:'center', inline:'nearest'});
+    });
+    step.append(jump);
+    return step;
+  });
+  walkthrough.replaceChildren(...steps);
+}
 function drawAlternatives(variants) {
   const list = $('variantList');
   $('alternatives').hidden = !variants.length;
@@ -167,7 +199,9 @@ function drawAlternatives(variants) {
     const copy = make('button', '', '复制此解法');
     const status = make('p', 'hint copy-status');
     const pre = make('pre');
-    const code = make('code', '', variant.code);
+    const code = make('code');
+    const walkthrough = make('ol', 'walkthrough');
+    drawSolution(variant, walkthrough, code);
     copy.type = 'button';
     status.setAttribute('role', 'status');
     pre.tabIndex = 0;
@@ -175,7 +209,7 @@ function drawAlternatives(variants) {
     copy.addEventListener('click', () => copyCode(code, status));
     toolbar.append(make('span', 'hint', 'Python 3'), copy);
     pre.append(code);
-    detail.append(make('summary', '', variant.title), make('p', '', variant.idea),
+    detail.append(make('summary', '', variant.title), walkthrough,
       make('p', 'hint', '复杂度：' + variant.cost), toolbar, status, pre);
     list.append(detail);
   }

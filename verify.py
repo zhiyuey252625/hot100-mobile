@@ -1,5 +1,6 @@
 """Run one or more local examples for every solution: python verify.py."""
 from pathlib import Path
+import ast
 import json
 import re
 
@@ -48,20 +49,31 @@ tested_variants = set()
 
 def namespace(id):
     assert all(questions[id][k].strip() for k in (
-        "title", "slug", "idea", "code", "cost",
-        "structure", "method", "steps", "pitfall", "plain",
+        "title", "slug", "code", "cost", "plain",
     ))
     assert all(questions[id]["example"][k].strip() for k in ("input", "output", "explanation"))
     env = dict(ListNode=ListNode, TreeNode=TreeNode, Node=Node)
     q = questions[id]
     variants = q.get("variants", [])
     assert len({v["title"] for v in variants}) == len(variants)
-    assert all(v[key].strip() for v in variants for key in ("title", "idea", "cost", "code"))
+    assert all(v[key].strip() for v in variants for key in ("title", "cost", "code"))
     solution = q
     if variant_index is not None and variant_index < len(variants):
         solution = variants[variant_index]
         tested_variants.add((id, variant_index))
-    exec(compile(solution["code"], f"题目 {id}", "exec"), env)
+    lines = solution["code"].splitlines()
+    steps = solution["walkthrough"]
+    assert steps, id
+    tree = ast.parse(solution["code"])
+    statement_lines = {node.lineno for node in ast.walk(tree) if isinstance(node, ast.stmt)}
+    statement_lines.update(decorator.lineno for node in ast.walk(tree)
+        for decorator in getattr(node, "decorator_list", []))
+    for step in steps:
+        number = step["line"]
+        assert 1 <= number <= len(lines) and (number in statement_lines or
+            lines[number - 1].lstrip().startswith(("elif ", "else:"))), (id, step)
+        assert step["text"].strip(), (id, step)
+    exec(compile(tree, f"题目 {id}", "exec"), env)
     covered.add(id)
     return env
 
