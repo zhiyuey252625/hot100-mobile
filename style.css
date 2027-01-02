@@ -80,7 +80,7 @@ footer{padding-block:24px}
   .card{--code-bleed:calc(var(--page-gutter) + var(--card-gutter) + 1px)}
   .card pre{max-width:none;margin-inline:calc(0px - var(--code-bleed));padding:10px 8px;border-radius:0;font-size:13px}
   .variant pre{margin-inline:calc(0px - var(--code-bleed) - var(--variant-gutter) - 1px)}
-  .code-line{position:relative;width:100%;min-height:1.55em;padding-inline-start:calc(2ch + 8px);vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}
+  .code-line{position:relative;min-height:1.55em;padding-inline-start:calc(2ch + 8px);vertical-align:top;white-space:pre}
   .code-line::before{position:absolute;inset-inline-start:0;width:2ch;margin:0}
 }
 @media(max-width:360px){.row{grid-template-columns:2.8rem minmax(0,1fr) auto;gap:5px;padding-inline:8px}.level{padding-inline:4px}}
